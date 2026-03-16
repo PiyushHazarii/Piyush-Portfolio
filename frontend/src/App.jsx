@@ -7,6 +7,7 @@ import Skills from './components/Skills'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Education from './components/Education'
+import Certificates from './components/Certificates'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import SplashScreen from './components/SplashScreen'
@@ -59,20 +60,22 @@ function App() {
         {/* ── Splash entry page ── */}
         <Route path="/" element={<SplashScreen isDarkMode={isDarkMode} toggleTheme={toggleTheme} />} />
         
-        {/* ── Main portfolio ── */}
         <Route path="/home" element={
-          <div className={`app${isDarkMode ? '' : ' light-theme'}`}>
+          <div className={isDarkMode ? '' : 'light-theme'}>
             <Navbar activeSection={activeSection} isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
-            <main>
-              <Hero />
-              <About />
+            <div className="app">
+              <main>
+                <Hero />
+                <About />
               <Skills />
               <Experience />
               <Projects />
               <Education />
+              <Certificates />
               <Contact />
             </main>
             <Footer />
+            </div>
           </div>
         } />
       </Routes>

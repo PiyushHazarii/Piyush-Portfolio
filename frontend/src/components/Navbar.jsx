@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react'
-import { FaTerminal, FaBars, FaTimes, FaMoon, FaSun, FaFileAlt } from 'react-icons/fa'
+import { FaTerminal, FaBars, FaTimes, FaMoon, FaSun, FaFileAlt, FaUser, FaCode, FaBriefcase, FaFolderOpen, FaGraduationCap, FaCertificate, FaEnvelope } from 'react-icons/fa'
 import './Navbar.css'
 
 const navLinks = [
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'about', label: 'About', icon: <FaUser /> },
+  { id: 'skills', label: 'Skills', icon: <FaCode /> },
+  { id: 'experience', label: 'Experience', icon: <FaBriefcase /> },
+  { id: 'projects', label: 'Projects', icon: <FaFolderOpen /> },
+  { id: 'education', label: 'Education', icon: <FaGraduationCap /> },
+  { id: 'certificates', label: 'Certificates', icon: <FaCertificate /> },
+  { id: 'contact', label: 'Contact', icon: <FaEnvelope /> },
 ]
 
 function Navbar({ activeSection, isDarkMode, toggleTheme }) {
@@ -16,7 +17,8 @@ function Navbar({ activeSection, isDarkMode, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50)
+    // When user starts scrolling (scroll past top 150px)
+    const handleScroll = () => setScrolled(window.scrollY > 150)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -40,9 +42,13 @@ function Navbar({ activeSection, isDarkMode, toggleTheme }) {
               <button
                 className={`nav-link ${activeSection === link.id ? 'active' : ''}`}
                 onClick={() => scrollTo(link.id)}
+                title={link.label}
               >
-                <span className="nav-prefix">./</span>
-                {link.label}
+                <div className="nav-icon">{link.icon}</div>
+                <div className="nav-label-wrapper">
+                  <span className="nav-prefix">./</span>
+                  <span className="nav-text">{link.label}</span>
+                </div>
               </button>
             </li>
           ))}
