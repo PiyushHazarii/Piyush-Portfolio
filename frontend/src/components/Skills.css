@@ -1,0 +1,71 @@
+.skills-section {
+  background: linear-gradient(180deg, transparent, rgba(0,255,65,0.02), transparent);
+}
+
+.skills-wrapper {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.skills-wrapper.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger skill group cards */
+.skills-wrapper .skill-group {
+  opacity: 0;
+  transform: translateY(20px) scale(0.97);
+  transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.skills-wrapper.visible .skill-group:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.1s; }
+.skills-wrapper.visible .skill-group:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.2s; }
+.skills-wrapper.visible .skill-group:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.3s; }
+.skills-wrapper.visible .skill-group:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.4s; }
+.skills-wrapper.visible .skill-group:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.5s; }
+.skills-wrapper.visible .skill-group:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.6s; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-group {
+  transition: var(--transition);
+}
+
+.skill-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skill-category-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sk-green { color: var(--green); text-shadow: 0 0 8px var(--green-glow); }
+.sk-amber { color: var(--amber); text-shadow: 0 0 8px var(--amber-glow); }
+.sk-cyan { color: var(--cyan); }
+.sk-purple { color: var(--purple); }
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-tag {
+  animation: fadeInUp 0.5s ease both;
+  transition: var(--transition);
+}
+.skill-tag:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 10px currentColor;
+}

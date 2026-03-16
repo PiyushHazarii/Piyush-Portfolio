@@ -1,0 +1,59 @@
+Portfolio Project Technologies & Architecture
+
+--- Frontend Technologies (React + Vite) ---
+*   React (v19): The core UI library used to build the interface. It allows for a component-based architecture making the code modular and easier to maintain.
+*   Vite: The build tool and development server. Provides near-instant hot module replacement (HMR) and highly optimized builds for production.
+*   React Router DOM: Handles the navigation (routing) within your application without causing page reloads. Enabling seamless transitions between pages.
+*   Framer Motion: The animation library used to bring the site to life. Responsible for retro-style transitions and smooth animations.
+*   React Intersection Observer: A utility that detects when an element enters the screen. Used to trigger scroll animations.
+*   Axios: An HTTP client used to communicate with your backend. Securely sends contact form data to the Spring Boot server.
+*   React Icons: A library providing SVG icons used throughout the portfolio.
+
+--- Backend Technologies (Spring Boot) ---
+*   Java 17: The core programming language used for the backend.
+*   Spring Boot (v3.2.0): The main backend framework. Simplifies the setup of a production-ready server and RESTful APIs.
+*   Spring Web: A Spring module that enables the creation of REST APIs. Exposes the endpoints that your React frontend uses.
+*   Spring Data JPA: Automates the process of interacting with the database. Allows saving records without writing complex SQL queries.
+*   H2 Database: An in-memory, lightweight SQL database. Fast and requires zero setup, perfect for storing simple records like contact messages.
+*   Spring Boot Mail: Provides email sending capabilities. Used to send an email notification directly to your inbox.
+*   Spring Validation: Used to validate incoming data to ensure proper email format and non-empty required fields.
+
+--- Project Architecture Flowchart (Mermaid JS Format) ---
+flowchart TD
+    %% User Interaction Phase
+    A[User visits Portfolio URL] --> B{React Router \n Determines Page}
+    
+    %% Frontend Pages
+    B -->|Route: /| C[Splash Screen / Cinematic Intro]
+    C -->|Click 'Explore' \n (Framer Motion Transition)| D[Main Portfolio UI]
+    B -->|Route: /home| D
+    
+    %% Frontend Interactions
+    D --> E[User Scrolls Page]
+    E --> F[React Intersection Observer \n senses elements in view]
+    F --> G[Framer Motion triggers \n scroll animations & glassmorphism effects]
+    
+    %% Contact Flow
+    D --> H[User fills out Contact Form]
+    H --> I[React handles state & \n user clicks 'Submit']
+    
+    %% Network Request
+    I -->|POST /api/contact| J[Axios HTTP Request]
+    
+    %% Backend Processing
+    J --> K[Spring Boot REST Controller]
+    
+    K --> L{Spring Validation}
+    L -->|Invalid Data| M[Return Error Response to Axios]
+    M --> N[Show Error Toast on UI]
+    
+    L -->|Valid Data| O[Spring Data JPA]
+    O --> P[(H2 Database)]
+    P --> |Saves Record| O
+    O --> Q[Spring Boot Mail Service]
+    
+    %% Output
+    Q -->|SMTP| R[Sends Email to Piyush's Inbox]
+    Q --> S[Return Success Response (200 OK)]
+    S --> T[Axios receives Success]
+    T --> U[Show Success Animation/Toast on UI]

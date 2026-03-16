@@ -1,0 +1,125 @@
+.edu-wrapper {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.edu-wrapper.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.edu-wrapper.visible .edu-card:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.15s; }
+.edu-wrapper.visible .edu-card:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.3s; }
+.edu-wrapper.visible .edu-card:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.45s; }
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.edu-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.edu-card:hover {
+  border-color: var(--green-dim);
+  box-shadow: 0 0 20px var(--green-glow);
+  transform: translateY(-4px);
+}
+
+.board-badge {
+  margin-left: auto;
+  font-size: 0.65rem;
+  color: var(--amber);
+  border: 1px solid var(--amber-dim);
+  background: var(--amber-glow);
+  padding: 0.1rem 0.5rem;
+  border-radius: 10px;
+  letter-spacing: 0.05em;
+}
+
+.edu-body {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.edu-icon-wrap {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.edu-icon {
+  font-size: 1.5rem;
+  color: var(--green);
+  text-shadow: 0 0 10px var(--green-glow);
+}
+
+.edu-content {
+  flex: 1;
+}
+
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.35rem;
+  text-shadow: 0 0 6px var(--green-glow);
+  line-height: 1.4;
+}
+
+.edu-institution {
+  font-size: 0.82rem;
+  color: var(--amber);
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+.edu-meta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.edu-duration, .edu-location {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.edu-score {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  letter-spacing: 0.05em;
+}
+
+.score-gpa {
+  background: var(--green-glow);
+  border: 1px solid var(--green-dim);
+  color: var(--green);
+  text-shadow: 0 0 6px var(--green-glow);
+}
+
+.score-percent {
+  background: var(--amber-glow);
+  border: 1px solid var(--amber-dim);
+  color: var(--amber);
+}
+
+@media (max-width: 768px) {
+  .edu-grid { grid-template-columns: 1fr; }
+}
