@@ -62,7 +62,7 @@ function About() {
               <p className="about-summary">
                 Computer Science Engineering student with strong skills in <span className="highlight-green">Java</span> and{' '}
                 <span className="highlight-green">Spring Boot</span>, focused on backend development. Experienced in building
-                RESTful APIs, integrating databases (<span className="highlight-amber">MySQL, PostgreSQL</span>), and applying
+                RESTful APIs, integrating databases (<span className="highlight-amber">MySQL, PostgreSQL, Redis</span>), and applying
                 problem-solving skills through projects and platforms like LeetCode and HackerRank.
               </p>
 
@@ -93,7 +93,7 @@ function About() {
                   <FaCode className="ac-icon amber" />
                   <div>
                     <div className="ac-title">Code</div>
-                    <div className="ac-desc">Java 8+, Python, JS</div>
+                    <div className="ac-desc">Java 8+, Python, JS, React</div>
                   </div>
                 </div>
                 <div className="about-card">

@@ -6,16 +6,21 @@ const experiences = [
   {
     id: 'exp1',
     role: 'Product Engineer Trainee',
-    company: 'ByteIQ Analytics',
+    company: 'ByteIQ Analytics – Bhubaneswar P-Icube (Live Project)',
     location: 'Bhubaneswar',
     duration: 'May 2025 – Present',
     type: 'Full-time',
     highlights: [
-      'Implemented payment gateway integration (Razorpay) and email service functionality in backend modules using Java and Spring Boot.',
-      'Fixed critical bugs in both application logic and SQL queries, improving application reliability and performance.',
-      'Worked on backend feature enhancements and module integration using Spring Boot microservices.',
+      'Developed and enhanced backend modules using Spring Boot, contributing to feature development and system improvements in a production environment.',
+      'Integrated the Razorpay payment gateway and Executed an idempotency filter to prevent duplicate payment processing and ensure transaction reliability.',
+      'Handled exception management in filters by implementing proper exception propagation so that errors occurring inside filters can be handled by the application’s global exception handling mechanism.',
+      'Designed and Applied a Global Exception Handler to centrally manage and standardize error responses across the entire application.',
+      'Built an AI-powered news generation service that uses Google Gemini 4.0 to generate industry-specific news based on company and industry inputs.',
+      'Incorporated Liquibase for database schema versioning and automated data migration across different environments.',
+      'Enforced an email notification service using the Java Mail API with SMTP for sending system notifications.',
+      'Utilized Java 8 features such as Streams, Lambda Expressions, and Method References to write cleaner and more efficient code.',
     ],
-    tags: ['Java', 'Spring Boot', 'Razorpay', 'SQL', 'REST APIs'],
+    tags: ['Java 8', 'Spring Boot', 'Razorpay', 'Gemini 4.0', 'Liquibase', 'Microservices'],
   },
 ]
 

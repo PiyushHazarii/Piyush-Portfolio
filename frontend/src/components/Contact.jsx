@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useInView } from 'react-intersection-observer'
 import { FaGithub, FaLinkedin, FaEnvelope, FaPaperPlane, FaPhone } from 'react-icons/fa'
-import axios from 'axios'
+import emailjs from '@emailjs/browser'
 import './Contact.css'
 
 function Contact() {
@@ -42,18 +42,25 @@ function Contact() {
     addLog('info', 'Sending contact message...')
 
     try {
-      const response = await axios.post('/api/contact', form, { timeout: 10000 })
+      await emailjs.send(
+        'service_bpffw0n', 
+        'template_ok6qbws', 
+        {
+          title: form.subject,
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          time: new Date().toLocaleString(),
+        },
+        'F82gyGBVh_g0OeZX5'
+      )
       addLog('success', 'Message delivered successfully!')
       setStatus('success')
       setTimeout(() => setForm({ name: '', email: '', subject: '', message: '' }), 3000)
     } catch (err) {
       let errorMsg = 'Connection failed. Please try again.'
-      if (err.response) {
-        if (err.response.status === 400) errorMsg = 'Invalid data. Please check your input.'
-        else if (err.response.status === 429) errorMsg = 'Too many requests. Please wait and try again.'
-        else if (err.response.status >= 500) errorMsg = 'Server error. Please try again later.'
-      } else if (err.code === 'ECONNABORTED') {
-        errorMsg = 'Request timed out. Please try again.'
+      if (err.text) {
+        errorMsg = `Error: ${err.text}`
       }
       addLog('error', errorMsg)
       setStatus('error')
