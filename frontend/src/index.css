@@ -9,12 +9,12 @@
   --bg-card: #111827;
   --bg-card-hover: #1a2332;
   --border-color: #1e3a2f;
-  --border-accent: #00ff41;
+  --border-accent: #c8a96e;
   
-  --green: #00ff41;
-  --green-dim: #00cc33;
-  --green-glow: rgba(0, 255, 65, 0.15);
-  --green-glow-strong: rgba(0, 255, 65, 0.35);
+  --green: #c8a96e;
+  --green-dim: #b09156;
+  --green-glow: rgba(200, 169, 110, 0.15);
+  --green-glow-strong: rgba(200, 169, 110, 0.35);
   --amber: #ffb700;
   --amber-dim: #cc9200;
   --amber-glow: rgba(255, 183, 0, 0.15);
@@ -22,10 +22,10 @@
   --red: #ff4444;
   --purple: #9945ff;
   
-  --text-primary: #e2e8f0;
-  --text-secondary: #94a3b8;
+  --text-primary: #e8e4dc;
+  --text-secondary: #888888;
   --text-muted: #475569;
-  --text-green: #00ff41;
+  --text-green: #c8a96e;
   --text-amber: #ffb700;
 
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
@@ -47,12 +47,12 @@
   --bg-card: #ffffff;
   --bg-card-hover: #f7fafc;
   --border-color: #cbd5e0;
-  --border-accent: #2d8a4e;
+  --border-accent: #a08453;
 
-  --green: #1a7a38;
-  --green-dim: #2d8a4e;
-  --green-glow: rgba(26, 122, 56, 0.12);
-  --green-glow-strong: rgba(26, 122, 56, 0.28);
+  --green: #a08453;
+  --green-dim: #8a7042;
+  --green-glow: rgba(160, 132, 83, 0.12);
+  --green-glow-strong: rgba(160, 132, 83, 0.28);
   --amber: #c47f00;
   --amber-dim: #a06800;
   --amber-glow: rgba(196, 127, 0, 0.12);
@@ -63,7 +63,7 @@
   --text-primary: #1a202c;
   --text-secondary: #4a5568;
   --text-muted: #718096;
-  --text-green: #1a7a38;
+  --text-green: #a08453;
   --text-amber: #c47f00;
 }
 
@@ -290,7 +290,7 @@ a:hover {
 
 .terminal-window:hover {
   border-color: var(--green-dim);
-  box-shadow: 0 0 20px var(--green-glow), inset 0 0 30px rgba(0,255,65,0.02);
+  box-shadow: 0 0 20px var(--green-glow), inset 0 0 30px rgba(200,169,110,0.02);
 }
 
 .terminal-header {
@@ -394,7 +394,7 @@ a:hover {
 .tag-green {
   color: var(--green);
   border-color: var(--green-dim);
-  background: rgba(0,255,65,0.05);
+  background: rgba(200,169,110,0.05);
 }
 .tag-amber {
   color: var(--amber);
@@ -508,7 +508,7 @@ a:hover {
 }
 
 .light-theme .terminal-window:hover {
-  box-shadow: 0 8px 32px rgba(26, 122, 56, 0.15), 0 0 0 1px rgba(26, 122, 56, 0.2);
+  box-shadow: 0 8px 32px rgba(160, 132, 83, 0.15), 0 0 0 1px rgba(160, 132, 83, 0.2);
 }
 
 .light-theme .terminal-header {
@@ -516,7 +516,7 @@ a:hover {
 }
 
 .light-theme .tag-green {
-  background: rgba(26, 122, 56, 0.08);
+  background: rgba(160, 132, 83, 0.08);
 }
 
 .light-theme .tag-amber {
@@ -532,7 +532,7 @@ a:hover {
 }
 
 .light-theme ::-webkit-scrollbar-thumb {
-  background: #2d8a4e;
+  background: #a08453;
 }
 
 /* =============================================

@@ -12,7 +12,7 @@ const skillGroups = [
     category: 'Web Technologies',
     prefix: 'web',
     color: 'amber',
-    skills: ['Spring Boot', 'Spring Data JPA', 'Microservices', 'FastAPI', 'OAuth 2.0'],
+    skills: ['Spring Boot', 'Spring Data JPA', 'Microservices', 'FastAPI (CRUD)', 'OAuth 2.0'],
   },
   {
     category: 'Databases',
@@ -30,13 +30,13 @@ const skillGroups = [
     category: 'Cloud & Deployment',
     prefix: 'cloud',
     color: 'amber',
-    skills: ['AWS (EC2, S3, RDS)', 'CloudFront', 'Load Balancer', 'ACM', 'VPS'],
+    skills: ['AWS (EC2, S3, RDS)', 'CloudFront (CDN)', 'Load Balancer', 'ACM', 'VPS'],
   },
   {
-    category: 'AI / GenAI',
+    category: 'AI',
     prefix: 'ai',
     color: 'cyan',
-    skills: ['Generative AI', 'Google Gemini API', 'OpenAI APIs'],
+    skills: ['Generative AI', 'Google Gemini', 'OpenAI APIs'],
   },
 ]
 

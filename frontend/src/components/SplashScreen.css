@@ -164,10 +164,10 @@
 
 .splash-progress-track {
   height: 3px;
-  background: rgba(0,255,65,0.1);
+  background: rgba(200,169,110,0.1);
   border-radius: 2px;
   overflow: hidden;
-  border: 1px solid rgba(0,255,65,0.15);
+  border: 1px solid rgba(200,169,110,0.15);
 }
 
 .splash-progress-fill {
@@ -224,11 +224,11 @@
 }
 
 .splash-enter-btn:hover {
-  background: #00ff41;
+  background: #c8a96e;
   box-shadow:
     0 0 35px var(--green-glow-strong),
     0 0 70px var(--green-glow),
-    0 0 100px rgba(0,255,65,0.2);
+    0 0 100px rgba(200,169,110,0.2);
   transform: translateY(-3px) scale(1.02);
   color: #000;
 }
@@ -273,10 +273,10 @@
 .splash-chip {
   font-size: 0.65rem;
   padding: 0.25rem 0.65rem;
-  border: 1px solid rgba(0,255,65,0.25);
+  border: 1px solid rgba(200,169,110,0.25);
   color: var(--green-dim);
   letter-spacing: 0.1em;
-  background: rgba(0,255,65,0.04);
+  background: rgba(200,169,110,0.04);
   animation: splashChipPulse 3s ease-in-out infinite;
 }
 .splash-chip:nth-child(2) { animation-delay: 0.5s; border-color: rgba(255,183,0,0.25); color: var(--amber-dim); background: rgba(255,183,0,0.04); }
@@ -288,8 +288,8 @@
   top: 1.5rem;
   right: 1.5rem;
   z-index: 20;
-  background: rgba(0, 255, 65, 0.08);
-  border: 1px solid rgba(0, 255, 65, 0.3);
+  background: rgba(200, 169, 110, 0.08);
+  border: 1px solid rgba(200, 169, 110, 0.3);
   border-radius: 6px;
   color: var(--green);
   width: 42px;
@@ -305,9 +305,9 @@
 }
 
 .splash-theme-toggle:hover {
-  background: rgba(0, 255, 65, 0.18);
+  background: rgba(200, 169, 110, 0.18);
   border-color: var(--green);
-  box-shadow: 0 0 12px rgba(0, 255, 65, 0.4);
+  box-shadow: 0 0 12px rgba(200, 169, 110, 0.4);
   transform: rotate(15deg) scale(1.1);
 }
 

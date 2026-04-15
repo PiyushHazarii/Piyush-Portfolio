@@ -13,7 +13,7 @@
   border-bottom-color: transparent;
   border-right: 1px solid var(--border-color);
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 20px rgba(0, 255, 65, 0.05);
+  box-shadow: 0 0 20px rgba(200, 169, 110, 0.05);
 
   /* Float to left as a sidebar */
   top: 50%;

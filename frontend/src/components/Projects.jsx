@@ -6,13 +6,14 @@ const projects = [
   {
     id: 'proj1',
     name: 'LinkedIn Clone',
-    type: 'Microservices',
-    description: 'A LinkedIn-like platform using Java, Spring Boot, and Microservices Architecture, focusing on scalable and modular backend design.',
+    type: 'Full-Stack Microservices',
+    description: 'Built a LinkedIn-like platform using Java, Spring Boot, and Microservices Architecture, focusing on scalable and modular backend design.',
     highlights: [
-      'JWT and OAuth 2.0 for user registration and login',
-      'API Gateway, Config Server, and Admin Server',
-      'Circuit Breakers, Redis caching, Rate Limiting',
-      'React.js (Vite) and Redux for frontend',
+      'Implemented secure authentication and authorization using JWT and OAuth 2.0 for user registration and login.',
+      'Merged core microservices components such as API Gateway, Config Server, and Admin Server for centralized configuration and monitoring.',
+      'Improved system reliability using Circuit Breakers, Fallback methods, Redis caching, and Rate Limiting.',
+      'Evolved the frontend using React.js (Vite) and managed state using Redux, handling API calls with useEffect.',
+      'Currently working on enhancing features, performance, and scalability of the application.'
     ],
     tags: ['Spring Boot', 'Microservices', 'OAuth 2.0', 'Redis', 'React.js'],
     color: 'green',
@@ -22,12 +23,10 @@ const projects = [
     id: 'proj2',
     name: 'AI-Powered Spring Boot App',
     type: 'AI Integration',
-    description: 'Spring Boot backend integrating Google\'s Gemini AI API for dynamic responses. Designed a Cricket Q&A module with structured JSON outputs using AI prompts.',
+    description: 'Built a Spring Boot backend integrating Google\'s Gemini AI API for dynamic responses.',
     highlights: [
-      'Google Gemini AI API integration',
-      'Cricket Q&A module with structured JSON',
-      'Jackson ObjectMapper for JSON parsing',
-      'Dynamic AI-driven responses',
+      'Designed a Cricket Q&A module with structured JSON outputs using AI prompts.',
+      'Parsed AI responses into Java objects with Jackson ObjectMapper for seamless data handling.'
     ],
     tags: ['Spring Boot', 'Gemini AI', 'Jackson', 'REST API', 'Java'],
     color: 'cyan',
@@ -37,12 +36,10 @@ const projects = [
     id: 'proj3',
     name: 'FastAPI CRUD Application',
     type: 'Python Backend',
-    description: 'Backend REST API using FastAPI with complete CRUD operations. Integrated a relational database for efficient and reliable data storage.',
+    description: 'Built a backend REST API using FastAPI with complete CRUD operations.',
     highlights: [
-      'FastAPI with full CRUD endpoints',
-      'Relational database integration',
-      'Python backend development',
-      'Hands-on API implementation',
+      'Combined a relational database to enable efficient and reliable data storage.',
+      'Gained practical experience in Python backend development through hands-on implementation.'
     ],
     tags: ['FastAPI', 'Python', 'REST API', 'PostgreSQL'],
     color: 'amber',

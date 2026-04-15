@@ -71,7 +71,7 @@
 
 .exp-card.terminal-window:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 30px rgba(0, 255, 65, 0.1), 0 0 0 1px var(--green-dim);
+  box-shadow: 0 10px 30px rgba(200, 169, 110, 0.1), 0 0 0 1px var(--green-dim);
 }
 
 .exp-meta {

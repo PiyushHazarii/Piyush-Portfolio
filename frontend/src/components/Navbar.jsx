@@ -56,7 +56,7 @@ function Navbar({ activeSection, isDarkMode, toggleTheme }) {
 
         <div className="nav-actions">
           <a
-            href="https://drive.google.com/file/d/1Gzqeqd0CqzJYTIGU-0idYGFpQ5n1fEUh/view?usp=drive_link"
+            href="https://drive.google.com/file/d/1Gzqeqd0CqzJYTIGU-0idYGFpQ5n1fEUh/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="resume-btn"

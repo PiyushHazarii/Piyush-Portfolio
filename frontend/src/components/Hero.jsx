@@ -20,7 +20,7 @@ function MatrixRain({ canvasRef }) {
     const draw = () => {
       ctx.fillStyle = 'rgba(10,10,15,0.05)'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.fillStyle = 'rgba(0,255,65,0.4)'
+      ctx.fillStyle = 'rgba(200,169,110,0.4)'
       ctx.font = `${fontSize}px JetBrains Mono`
 
       for (let i = 0; i < drops.length; i++) {

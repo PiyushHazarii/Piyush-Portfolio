@@ -26,7 +26,7 @@ function useMatrixRain(canvasRef, enabled = true) {
     const draw = () => {
       ctx.fillStyle = 'rgba(0,0,10,0.07)'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.fillStyle = '#00ff41'
+      ctx.fillStyle = '#c8a96e'
       ctx.font      = '14px JetBrains Mono, monospace'
 
       drops.forEach((y, i) => {
