@@ -50,7 +50,7 @@ function App() {
       sections.forEach((s) => observer.observe(s))
       return () => observer.disconnect()
     }, 100)
-    
+
     return () => clearTimeout(timer)
   }, [location.pathname])
 
@@ -59,7 +59,7 @@ function App() {
       <Routes>
         {/* ── Splash entry page ── */}
         <Route path="/" element={<SplashScreen isDarkMode={isDarkMode} toggleTheme={toggleTheme} />} />
-        
+
         <Route path="/home" element={
           <div className={isDarkMode ? '' : 'light-theme'}>
             <Navbar activeSection={activeSection} isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
@@ -67,14 +67,14 @@ function App() {
               <main>
                 <Hero />
                 <About />
-              <Skills />
-              <Experience />
-              <Projects />
-              <Education />
-              <Certificates />
-              <Contact />
-            </main>
-            <Footer />
+                <Skills />
+                <Experience />
+                <Projects />
+                <Education />
+                <Certificates />
+                <Contact />
+              </main>
+              <Footer />
             </div>
           </div>
         } />

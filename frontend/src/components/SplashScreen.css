@@ -27,13 +27,11 @@
 .splash-scanlines {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.08) 2px,
-    rgba(0, 0, 0, 0.08) 4px
-  );
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px);
   pointer-events: none;
   z-index: 1;
   animation: splashFlicker 6s infinite;
@@ -43,7 +41,7 @@
 .splash-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.75) 100%);
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.75) 100%);
   pointer-events: none;
   z-index: 2;
 }
@@ -107,11 +105,13 @@
   letter-spacing: inherit;
   pointer-events: none;
 }
+
 .splash-title::before {
   color: var(--cyan);
   animation: splashGlitchBefore 5s infinite;
   clip-path: polygon(0 15%, 100% 15%, 100% 40%, 0 40%);
 }
+
 .splash-title::after {
   color: var(--red);
   animation: splashGlitchAfter 5s infinite;
@@ -164,10 +164,10 @@
 
 .splash-progress-track {
   height: 3px;
-  background: rgba(200,169,110,0.1);
+  background: rgba(200, 169, 110, 0.1);
   border-radius: 2px;
   overflow: hidden;
-  border: 1px solid rgba(200,169,110,0.15);
+  border: 1px solid rgba(200, 169, 110, 0.15);
 }
 
 .splash-progress-fill {
@@ -204,7 +204,7 @@
   box-shadow:
     0 0 20px var(--green-glow-strong),
     0 0 40px var(--green-glow),
-    inset 0 0 20px rgba(255,255,255,0.1);
+    inset 0 0 20px rgba(255, 255, 255, 0.1);
   transition: all 0.2s ease;
   overflow: hidden;
   outline: none;
@@ -214,7 +214,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.25) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
   transform: translateX(-100%);
   transition: 0.45s ease;
 }
@@ -228,7 +228,7 @@
   box-shadow:
     0 0 35px var(--green-glow-strong),
     0 0 70px var(--green-glow),
-    0 0 100px rgba(200,169,110,0.2);
+    0 0 100px rgba(200, 169, 110, 0.2);
   transform: translateY(-3px) scale(1.02);
   color: #000;
 }
@@ -256,10 +256,30 @@
   opacity: 0.4;
   animation: splashFadeIn 1s ease 1.8s both;
 }
-.splash-corner.tl { top: 1.5rem; left: 1.5rem; border-width: 2px 0 0 2px; }
-.splash-corner.tr { top: 1.5rem; right: 1.5rem; border-width: 2px 2px 0 0; }
-.splash-corner.bl { bottom: 1.5rem; left: 1.5rem; border-width: 0 0 2px 2px; }
-.splash-corner.br { bottom: 1.5rem; right: 1.5rem; border-width: 0 2px 2px 0; }
+
+.splash-corner.tl {
+  top: 1.5rem;
+  left: 1.5rem;
+  border-width: 2px 0 0 2px;
+}
+
+.splash-corner.tr {
+  top: 1.5rem;
+  right: 1.5rem;
+  border-width: 2px 2px 0 0;
+}
+
+.splash-corner.bl {
+  bottom: 1.5rem;
+  left: 1.5rem;
+  border-width: 0 0 2px 2px;
+}
+
+.splash-corner.br {
+  bottom: 1.5rem;
+  right: 1.5rem;
+  border-width: 0 2px 2px 0;
+}
 
 /* ── Floating status chips ── */
 .splash-chips {
@@ -273,14 +293,26 @@
 .splash-chip {
   font-size: 0.65rem;
   padding: 0.25rem 0.65rem;
-  border: 1px solid rgba(200,169,110,0.25);
+  border: 1px solid rgba(200, 169, 110, 0.25);
   color: var(--green-dim);
   letter-spacing: 0.1em;
-  background: rgba(200,169,110,0.04);
+  background: rgba(200, 169, 110, 0.04);
   animation: splashChipPulse 3s ease-in-out infinite;
 }
-.splash-chip:nth-child(2) { animation-delay: 0.5s; border-color: rgba(255,183,0,0.25); color: var(--amber-dim); background: rgba(255,183,0,0.04); }
-.splash-chip:nth-child(3) { animation-delay: 1s; border-color: rgba(0,212,255,0.25); color: var(--cyan); background: rgba(0,212,255,0.04); }
+
+.splash-chip:nth-child(2) {
+  animation-delay: 0.5s;
+  border-color: rgba(255, 183, 0, 0.25);
+  color: var(--amber-dim);
+  background: rgba(255, 183, 0, 0.04);
+}
+
+.splash-chip:nth-child(3) {
+  animation-delay: 1s;
+  border-color: rgba(0, 212, 255, 0.25);
+  color: var(--cyan);
+  background: rgba(0, 212, 255, 0.04);
+}
 
 /* ── Theme Toggle Button (fixed top-right) ── */
 .splash-theme-toggle {
@@ -394,74 +426,212 @@
    ============================ */
 
 @keyframes splashFadeIn {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes splashFlicker {
-  0%, 100% { opacity: 1; }
-  92%  { opacity: 1; }
-  93%  { opacity: 0.85; }
-  94%  { opacity: 1; }
-  97%  { opacity: 0.92; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  93% {
+    opacity: 0.85;
+  }
+
+  94% {
+    opacity: 1;
+  }
+
+  97% {
+    opacity: 0.92;
+  }
 }
 
 @keyframes splashProgressLoad {
-  0%   { width: 0%; }
-  30%  { width: 45%; }
-  60%  { width: 72%; }
-  80%  { width: 88%; }
-  100% { width: 100%; }
+  0% {
+    width: 0%;
+  }
+
+  30% {
+    width: 45%;
+  }
+
+  60% {
+    width: 72%;
+  }
+
+  80% {
+    width: 88%;
+  }
+
+  100% {
+    width: 100%;
+  }
 }
 
 @keyframes splashGlitch {
-  0%, 88%, 100% {
+
+  0%,
+  88%,
+  100% {
     transform: none;
     text-shadow: 0 0 10px var(--green), 0 0 30px var(--green-glow-strong), 0 0 60px var(--green-glow);
   }
-  89% { transform: translate(-3px, 0) skewX(-2deg); text-shadow: -3px 0 var(--red), 3px 0 var(--cyan); }
-  90% { transform: translate(3px, 0) skewX(2deg);  text-shadow:  3px 0 var(--red),-3px 0 var(--cyan); }
-  91% { transform: none; text-shadow: 0 0 10px var(--green), 0 0 30px var(--green-glow-strong); }
-  93% { transform: translate(-1px,0); text-shadow: -1px 0 var(--cyan), 1px 0 var(--red); }
-  95% { transform: translate(2px,1px); text-shadow: 0 0 20px var(--amber); }
-  96% { transform: none; }
+
+  89% {
+    transform: translate(-3px, 0) skewX(-2deg);
+    text-shadow: -3px 0 var(--red), 3px 0 var(--cyan);
+  }
+
+  90% {
+    transform: translate(3px, 0) skewX(2deg);
+    text-shadow: 3px 0 var(--red), -3px 0 var(--cyan);
+  }
+
+  91% {
+    transform: none;
+    text-shadow: 0 0 10px var(--green), 0 0 30px var(--green-glow-strong);
+  }
+
+  93% {
+    transform: translate(-1px, 0);
+    text-shadow: -1px 0 var(--cyan), 1px 0 var(--red);
+  }
+
+  95% {
+    transform: translate(2px, 1px);
+    text-shadow: 0 0 20px var(--amber);
+  }
+
+  96% {
+    transform: none;
+  }
 }
 
 @keyframes splashGlitchBefore {
-  0%, 88%, 100% { transform: none; opacity: 0; }
-  89%  { transform: translate(-4px, 2px); opacity: 0.7; }
-  90%  { transform: translate( 4px,-2px); opacity: 0.5; }
-  91%  { transform: none; opacity: 0; }
+
+  0%,
+  88%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+
+  89% {
+    transform: translate(-4px, 2px);
+    opacity: 0.7;
+  }
+
+  90% {
+    transform: translate(4px, -2px);
+    opacity: 0.5;
+  }
+
+  91% {
+    transform: none;
+    opacity: 0;
+  }
 }
 
 @keyframes splashGlitchAfter {
-  0%, 88%, 100% { transform: none; opacity: 0; }
-  89%  { transform: translate( 3px,-3px); opacity: 0.6; }
-  90%  { transform: translate(-3px, 3px); opacity: 0.4; }
-  91%  { transform: none; opacity: 0; }
+
+  0%,
+  88%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+
+  89% {
+    transform: translate(3px, -3px);
+    opacity: 0.6;
+  }
+
+  90% {
+    transform: translate(-3px, 3px);
+    opacity: 0.4;
+  }
+
+  91% {
+    transform: none;
+    opacity: 0;
+  }
 }
 
 @keyframes splashChipPulse {
-  0%, 100% { opacity: 0.6; }
-  50%       { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes splashExit {
-  0%   { opacity: 1; }
-  60%  { opacity: 1; }
-  100% { opacity: 0; pointer-events: none; }
+  0% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 @keyframes splashWipe {
-  0%   { transform: scaleX(0); transform-origin: left center; }
-  50%  { transform: scaleX(1); transform-origin: left center; }
-  50.01% { transform-origin: right center; }
-  100% { transform: scaleX(0); transform-origin: right center; }
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  50% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  50.01% {
+    transform-origin: right center;
+  }
+
+  100% {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
 }
 
 /* ── Responsive ── */
 @media (max-width: 600px) {
-  .splash-ascii-top { display: none; }
-  .splash-enter-btn { padding: 0.85rem 2rem; }
-  .splash-corner { width: 18px; height: 18px; }
+  .splash-ascii-top {
+    display: none;
+  }
+
+  .splash-enter-btn {
+    padding: 0.85rem 2rem;
+  }
+
+  .splash-corner {
+    width: 18px;
+    height: 18px;
+  }
 }
