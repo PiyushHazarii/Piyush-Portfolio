@@ -345,7 +345,7 @@
 
 /* ── Light mode splash overrides ── */
 .splash-light {
-  background: #f0f8f4 !important;
+  background: #f0f4f8 !important;
 }
 
 .splash-light .splash-canvas {
@@ -358,34 +358,34 @@
 }
 
 .splash-light .splash-theme-toggle {
-  background: rgba(26, 122, 56, 0.08);
-  border-color: rgba(26, 122, 56, 0.3);
-  color: #1a7a38;
+  background: rgba(160, 132, 83, 0.08);
+  border-color: rgba(160, 132, 83, 0.3);
+  color: #a08453;
 }
 
 .splash-light .splash-theme-toggle:hover {
-  background: rgba(26, 122, 56, 0.18);
-  box-shadow: 0 0 12px rgba(26, 122, 56, 0.3);
+  background: rgba(160, 132, 83, 0.18);
+  box-shadow: 0 0 12px rgba(160, 132, 83, 0.3);
 }
 
 .splash-light .splash-title {
-  color: #1a7a38;
-  text-shadow: 0 0 10px rgba(26, 122, 56, 0.4);
+  color: #a08453;
+  text-shadow: 0 0 10px rgba(160, 132, 83, 0.4);
 }
 
 .splash-light .splash-enter-btn {
-  background: #1a7a38;
+  background: #a08453;
   color: #fff;
-  box-shadow: 0 0 20px rgba(26, 122, 56, 0.3), 0 0 40px rgba(26, 122, 56, 0.15);
+  box-shadow: 0 0 20px rgba(160, 132, 83, 0.3), 0 0 40px rgba(160, 132, 83, 0.15);
 }
 
 .splash-light .splash-enter-btn:hover {
-  background: #2d8a4e;
-  box-shadow: 0 0 35px rgba(26, 122, 56, 0.4), 0 0 70px rgba(26, 122, 56, 0.2);
+  background: #8a7042;
+  box-shadow: 0 0 35px rgba(160, 132, 83, 0.4), 0 0 70px rgba(160, 132, 83, 0.2);
 }
 
 .splash-light .splash-boot-bar {
-  color: #2d8a4e;
+  color: #8a7042;
 }
 
 .splash-light .splash-subtitle {
@@ -394,7 +394,7 @@
 }
 
 .splash-light .splash-corner {
-  border-color: #2d8a4e;
+  border-color: #8a7042;
 }
 
 .splash-screen {

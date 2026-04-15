@@ -28,7 +28,7 @@ function App() {
       document.body.style.backgroundColor = ''
     } else {
       root.classList.add('light-theme')
-      document.body.style.backgroundColor = '#f0f4f8'
+      document.body.style.backgroundColor = '#f8fafc'
     }
   }, [isDarkMode])
 

@@ -42,11 +42,11 @@
 
 /* --- Light (Day) Theme --- */
 .light-theme {
-  --bg-primary: #f0f4f8;
-  --bg-secondary: #e2e8f0;
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
   --bg-card: #ffffff;
-  --bg-card-hover: #f7fafc;
-  --border-color: #cbd5e0;
+  --bg-card-hover: #f8fafc;
+  --border-color: #1e293b;
   --border-accent: #a08453;
 
   --green: #a08453;
@@ -60,9 +60,9 @@
   --red: #cc2222;
   --purple: #6622cc;
 
-  --text-primary: #1a202c;
-  --text-secondary: #4a5568;
-  --text-muted: #718096;
+  --text-primary: #000000;
+  --text-secondary: #111827;
+  --text-muted: #374151;
   --text-green: #a08453;
   --text-amber: #c47f00;
 }
@@ -697,7 +697,12 @@ a:hover {
 }
 
 .light-theme .terminal-header {
-  background: #e8f0ec;
+  background: #1e293b;
+  border-bottom: 1px solid #1e293b;
+}
+
+.light-theme .terminal-header .terminal-title {
+  color: #cbd5e1;
 }
 
 .light-theme .tag-green {
