@@ -324,7 +324,7 @@
 }
 
 /* The pill hands over to the dock wherever the dock is available */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (hover: hover) {
   .navbar.scrolled .nav-links {
     opacity: 0;
     transform: translate(-18px, -6px) scale(0.94);
@@ -378,7 +378,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1120px), (hover: none) and (pointer: coarse) {
   .side-dock {
     display: none;
   }
