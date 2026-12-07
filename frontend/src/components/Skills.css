@@ -1,71 +1,101 @@
-.skills-section {
-  background: linear-gradient(180deg, transparent, rgba(200,169,110,0.02), transparent);
-}
-
-.skills-wrapper {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.skills-wrapper.visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Stagger skill group cards */
-.skills-wrapper .skill-group {
-  opacity: 0;
-  transform: translateY(20px) scale(0.97);
-  transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.skills-wrapper.visible .skill-group:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.1s; }
-.skills-wrapper.visible .skill-group:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.2s; }
-.skills-wrapper.visible .skill-group:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.3s; }
-.skills-wrapper.visible .skill-group:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.4s; }
-.skills-wrapper.visible .skill-group:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.5s; }
-.skills-wrapper.visible .skill-group:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.6s; }
-
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.15rem;
 }
 
-.skill-group {
-  transition: var(--transition);
-}
-
-.skill-group-body {
+.skill-card {
+  padding: 1.5rem 1.5rem 1.65rem;
   display: flex;
   flex-direction: column;
+  gap: 1.1rem;
+  overflow: hidden;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(20rem 12rem at 12% -10%, rgba(231, 201, 156, 0.1), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+  pointer-events: none;
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+}
+
+.skill-card.accent-ice::before {
+  background: radial-gradient(20rem 12rem at 12% -10%, rgba(159, 185, 255, 0.1), transparent 62%);
+}
+
+.skill-card.accent-violet::before {
+  background: radial-gradient(20rem 12rem at 12% -10%, rgba(180, 155, 255, 0.1), transparent 62%);
+}
+
+.skill-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 40px 70px -40px #000, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.skill-head {
+  display: flex;
+  align-items: center;
   gap: 0.75rem;
 }
 
-.skill-category-label {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.skill-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
 }
 
-.sk-green { color: var(--green); text-shadow: 0 0 8px var(--green-glow); }
-.sk-amber { color: var(--amber); text-shadow: 0 0 8px var(--amber-glow); }
-.sk-cyan { color: var(--cyan); }
-.sk-purple { color: var(--purple); }
+.skill-icon.accent-gold {
+  color: var(--gold);
+  background: rgba(231, 201, 156, 0.1);
+  border-color: rgba(231, 201, 156, 0.22);
+}
+
+.skill-icon.accent-ice {
+  color: var(--ice);
+  background: rgba(159, 185, 255, 0.1);
+  border-color: rgba(159, 185, 255, 0.22);
+}
+
+.skill-icon.accent-violet {
+  color: var(--violet);
+  background: rgba(180, 155, 255, 0.1);
+  border-color: rgba(180, 155, 255, 0.22);
+}
+
+.skill-head h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  flex: 1;
+}
+
+.skill-count {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.1rem 0.45rem;
+}
 
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.42rem;
 }
 
-.skill-tag {
-  animation: fadeInUp 0.5s ease both;
-  transition: var(--transition);
-}
-.skill-tag:hover {
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 0 10px currentColor;
+.skill-tags .tag:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.26);
 }

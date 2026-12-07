@@ -2,14 +2,14 @@ import { useState } from 'react'
 import { useInView } from 'react-intersection-observer'
 import { FaGithub, FaLinkedin, FaEnvelope, FaPaperPlane, FaPhone } from 'react-icons/fa'
 import emailjs from '@emailjs/browser'
+import Tilt3D from './Tilt3D'
 import './Contact.css'
 
 function Contact() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.08 })
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [status, setStatus] = useState('idle') // idle | loading | success | error
   const [logs, setLogs] = useState([])
-  const [retryCount, setRetryCount] = useState(0)
 
   const addLog = (type, msg) => {
     setLogs((prev) => [...prev, { type, msg, time: new Date().toLocaleTimeString() }])
@@ -43,8 +43,8 @@ function Contact() {
 
     try {
       await emailjs.send(
-        'service_bpffw0n', 
-        'template_ok6qbws', 
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
           title: form.subject,
           name: form.name,
@@ -52,7 +52,7 @@ function Contact() {
           message: form.message,
           time: new Date().toLocaleString(),
         },
-        'F82gyGBVh_g0OeZX5'
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       )
       addLog('success', 'Message delivered successfully!')
       setStatus('success')
@@ -70,78 +70,106 @@ function Contact() {
   const handleRetry = () => {
     setStatus('idle')
     setLogs([])
-    setRetryCount(c => c + 1)
   }
+
+  const contactLinks = [
+    {
+      href: 'mailto:mepiyushhazari@gmail.com',
+      icon: <FaEnvelope />,
+      label: 'Email',
+      value: 'mepiyushhazari@gmail.com',
+    },
+    {
+      href: 'tel:+918340207707',
+      icon: <FaPhone />,
+      label: 'Phone',
+      value: '+91 83402 07707',
+    },
+    {
+      href: 'https://github.com/PiyushHazarii',
+      icon: <FaGithub />,
+      label: 'GitHub',
+      value: 'github.com/PiyushHazarii',
+      external: true,
+    },
+    {
+      href: 'https://www.linkedin.com/in/piyush-hazari-b338952a1/',
+      icon: <FaLinkedin />,
+      label: 'LinkedIn',
+      value: 'linkedin.com/in/piyush-hazari',
+      external: true,
+    },
+  ]
 
   return (
     <section id="contact" className="section contact-section">
       <div className="container">
-        <div className={`contact-wrapper ${inView ? 'visible' : ''}`} ref={ref}>
-          <h2 className="section-title">Contact</h2>
-          <p className="section-subtitle">// send --message</p>
-          <div className="section-line" />
+        <div ref={ref} className={`contact-inner ${inView ? 'visible' : ''}`}>
+          <div className="section-head">
+            <span className="eyebrow">Contact</span>
+            <h2 className="section-title">
+              Let&apos;s build something <em>solid</em>.
+            </h2>
+            <p className="section-subtitle">
+              Open to internships, full-time roles, collaborations and interesting
+              projects. Don&apos;t hesitate to reach out.
+            </p>
+          </div>
 
           <div className="contact-grid">
-            {/* Info Panel */}
             <div className="contact-info">
-              <div className="terminal-window">
-                <div className="terminal-header">
-                  <span className="terminal-dot dot-red" />
-                  <span className="terminal-dot dot-yellow" />
-                  <span className="terminal-dot dot-green" />
-                  <span className="terminal-title">contact.json</span>
-                </div>
-                <div className="terminal-body">
-                  <div className="ci-section">
-                    <div className="ci-title">Let's Connect</div>
-                    <p className="ci-text">
-                      Open to internships, full-time roles, collaborations, and interesting projects.
-                      Don't hesitate to reach out!
-                    </p>
-                  </div>
-                  <div className="ci-links">
-                    <a href="mailto:mepiyushhazari@gmail.com" className="ci-link">
-                      <FaEnvelope className="ci-link-icon green" />
-                      <span>mepiyushhazari@gmail.com</span>
+              <ul className="contact-links">
+                {contactLinks.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="contact-link"
+                      {...(link.external
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                    >
+                      <span className="contact-link-icon">{link.icon}</span>
+                      <span className="contact-link-text">
+                        <span className="contact-link-label">{link.label}</span>
+                        <span className="contact-link-value">{link.value}</span>
+                      </span>
                     </a>
-                    <a href="tel:+918340207707" className="ci-link">
-                      <FaPhone className="ci-link-icon amber" />
-                      <span>+91 8340207707</span>
-                    </a>
-                    <a href="https://github.com/PiyushHazarii" target="_blank" rel="noopener noreferrer" className="ci-link">
-                      <FaGithub className="ci-link-icon cyan" />
-                      <span>github.com/PiyushHazarii</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/piyush-hazari-b338952a1/" target="_blank" rel="noopener noreferrer" className="ci-link">
-                      <FaLinkedin className="ci-link-icon purple" />
-                      <span>linkedin.com/in/piyush-hazari</span>
-                    </a>
-                  </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="contact-note glass">
+                <span className="contact-note-dot" />
+                <div>
+                  <span className="contact-note-label">Usually replies within</span>
+                  <strong>24 hours</strong>
                 </div>
               </div>
 
-              {/* Terminal log output */}
               {logs.length > 0 && (
-                <div className="terminal-window log-window">
-                  <div className="terminal-header">
-                    <span className="terminal-dot dot-red" />
-                    <span className="terminal-dot dot-yellow" />
-                    <span className="terminal-dot dot-green" />
-                    <span className="terminal-title">system.log</span>
+                <div className="contact-console" role="log" aria-live="polite">
+                  <div className="console-bar">
+                    <span className="console-dots" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span className="console-title">delivery.log</span>
                   </div>
-                  <div className="terminal-body log-body">
+                  <div className="console-body">
                     {logs.map((l, i) => (
-                      <div key={i} className={`log-line log-${l.type}`}>
-                        <span className="log-time">[{l.time}]</span>
-                        <span className={`log-prefix-${l.type}`}>
-                          {l.type === 'info' ? '[INFO]' : l.type === 'success' ? '[OK]' : '[ERR]'}
+                      <div key={i} className={`console-line console-${l.type}`}>
+                        <span className="console-time">{l.time}</span>
+                        <span className="console-tag">
+                          {l.type === 'info' ? 'info' : l.type === 'success' ? 'ok' : 'err'}
                         </span>
                         <span>{l.msg}</span>
                       </div>
                     ))}
                     {status === 'loading' && (
-                      <div className="log-loading">
-                        <span className="cursor" /> Processing...
+                      <div className="console-line console-loading">
+                        <span className="console-cursor" />
+                        <span>Processing…</span>
                       </div>
                     )}
                   </div>
@@ -149,21 +177,15 @@ function Contact() {
               )}
             </div>
 
-            {/* Form Panel */}
-            <div className="terminal-window contact-form-card">
-              <div className="terminal-header">
-                <span className="terminal-dot dot-red" />
-                <span className="terminal-dot dot-yellow" />
-                <span className="terminal-dot dot-green" />
-                <span className="terminal-title">send_message.sh</span>
-              </div>
-              <div className="terminal-body">
-                <form className="contact-form" onSubmit={handleSubmit}>
+            <Tilt3D className="glass contact-form-card" intensity={4}>
+              <form className="contact-form" onSubmit={handleSubmit} noValidate>
+                <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">
-                      <span className="label-prefix">$</span> name
+                    <label className="form-label" htmlFor="contact-name">
+                      Name
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       name="name"
                       value={form.name}
@@ -176,10 +198,11 @@ function Contact() {
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">
-                      <span className="label-prefix">$</span> email
+                    <label className="form-label" htmlFor="contact-email">
+                      Email
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       name="email"
                       value={form.email}
@@ -190,69 +213,68 @@ function Contact() {
                       disabled={status === 'loading'}
                     />
                   </div>
+                </div>
 
-                  <div className="form-group">
-                    <label className="form-label">
-                      <span className="label-prefix">$</span> subject
-                    </label>
-                    <input
-                      type="text"
-                      name="subject"
-                      value={form.subject}
-                      onChange={handleChange}
-                      className="form-input"
-                      placeholder="Subject line"
-                      required
-                      disabled={status === 'loading'}
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label">
-                      <span className="label-prefix">$</span> message
-                    </label>
-                    <textarea
-                      name="message"
-                      value={form.message}
-                      onChange={handleChange}
-                      className="form-input form-textarea"
-                      placeholder="Your message..."
-                      rows={5}
-                      required
-                      disabled={status === 'loading'}
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="btn btn-primary submit-btn"
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-subject">
+                    Subject
+                  </label>
+                  <input
+                    id="contact-subject"
+                    type="text"
+                    name="subject"
+                    value={form.subject}
+                    onChange={handleChange}
+                    className="form-input"
+                    placeholder="What is this about?"
+                    required
                     disabled={status === 'loading'}
-                  >
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-message">
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    value={form.message}
+                    onChange={handleChange}
+                    className="form-input form-textarea"
+                    placeholder="Tell me a little about the project or role…"
+                    rows={5}
+                    required
+                    disabled={status === 'loading'}
+                  />
+                </div>
+
+                <div className="form-actions">
+                  <button type="submit" className="btn btn-primary" disabled={status === 'loading'}>
                     {status === 'loading' ? (
-                      <>Processing<span className="cursor" /></>
+                      <>
+                        Sending<span className="console-cursor" />
+                      </>
                     ) : (
-                      <><FaPaperPlane /> Send Message</>
+                      <>
+                        <FaPaperPlane aria-hidden="true" />
+                        Send message
+                      </>
                     )}
                   </button>
 
                   {status === 'error' && (
-                    <button
-                      type="button"
-                      onClick={handleRetry}
-                      className="btn btn-secondary"
-                    >
+                    <button type="button" onClick={handleRetry} className="btn btn-ghost">
                       Retry
                     </button>
                   )}
 
                   {status === 'success' && (
-                    <div className="form-success">
-                      ✓ Message sent! I'll get back to you soon.
-                    </div>
+                    <span className="form-success">Message sent — I&apos;ll reply soon.</span>
                   )}
-                </form>
-              </div>
-            </div>
+                </div>
+              </form>
+            </Tilt3D>
           </div>
         </div>
       </div>

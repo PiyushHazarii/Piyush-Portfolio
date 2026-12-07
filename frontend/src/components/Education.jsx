@@ -1,5 +1,6 @@
 import { useInView } from 'react-intersection-observer'
 import { FaGraduationCap } from 'react-icons/fa'
+import Tilt3D from './Tilt3D'
 import './Education.css'
 
 const educations = [
@@ -36,45 +37,54 @@ const educations = [
 ]
 
 function Education() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.08 })
 
   return (
     <section id="education" className="section education-section">
       <div className="container">
-        <div className={`edu-wrapper ${inView ? 'visible' : ''}`} ref={ref}>
-          <h2 className="section-title">Education</h2>
-          <p className="section-subtitle">// cat academic_records.txt</p>
-          <div className="section-line" />
+        <div className="section-head">
+          <span className="eyebrow">Education</span>
+          <h2 className="section-title">
+            The academic <em>foundation</em>.
+          </h2>
+          <p className="section-subtitle">
+            A computer science degree built on a steady record of academic
+            performance.
+          </p>
+        </div>
 
-          <div className="edu-grid">
-            {educations.map((edu, i) => (
-              <div className="edu-card terminal-window" key={edu.id} style={{ animationDelay: `${i * 120}ms` }}>
-                <div className="terminal-header">
-                  <span className="terminal-dot dot-red" />
-                  <span className="terminal-dot dot-yellow" />
-                  <span className="terminal-dot dot-green" />
-                  <span className="terminal-title">record_{i + 1}.txt</span>
-                  <span className="board-badge">{edu.board}</span>
-                </div>
-                <div className="terminal-body edu-body">
-                  <div className="edu-icon-wrap">
-                    <FaGraduationCap className="edu-icon" />
-                  </div>
-                  <div className="edu-content">
-                    <div className="edu-degree">{edu.degree}</div>
-                    <div className="edu-institution">{edu.institution}</div>
-                    <div className="edu-meta">
-                      <span className="edu-duration">{edu.duration}</span>
-                      <span className="edu-location">{edu.location}</span>
-                    </div>
-                    <div className={`edu-score score-${edu.scoreType}`}>
-                      {edu.score}
-                    </div>
-                  </div>
-                </div>
+        <div ref={ref} className={`edu-grid ${inView ? 'visible' : ''}`}>
+          {educations.map((edu, i) => (
+            <Tilt3D key={edu.id} as="article" className="edu-card glass" intensity={7}>
+              <header className="edu-head">
+                <span className="edu-icon-wrap">
+                  <FaGraduationCap aria-hidden="true" />
+                </span>
+                <span className="edu-board">{edu.board}</span>
+              </header>
+
+              <h3 className="edu-degree">{edu.degree}</h3>
+              <p className="edu-institution">{edu.institution}</p>
+
+              <div className="edu-meta">
+                <span className="edu-duration">{edu.duration}</span>
+                <span className="edu-location">{edu.location}</span>
               </div>
-            ))}
-          </div>
+
+              <div className={`edu-score score-${edu.scoreType}`}>
+                <span className="edu-score-label">
+                  {edu.scoreType === 'gpa' ? 'CGPA' : 'Percentage'}
+                </span>
+                <span className="edu-score-value">
+                  {edu.score.replace(/^(GPA|Score):\s*/, '')}
+                </span>
+              </div>
+
+              <span className="edu-index" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+            </Tilt3D>
+          ))}
         </div>
       </div>
     </section>

@@ -1,0 +1,200 @@
+/* =====================================================
+   GITHUB — profile rail + repository list
+   ===================================================== */
+
+.github-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ---------- Profile card ---------- */
+.github-profile {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 1.9rem 1.8rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(158deg, rgba(231, 201, 156, 0.09), rgba(255, 255, 255, 0.014) 58%);
+  border: 1px solid rgba(231, 201, 156, 0.18);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  transition: transform 0.45s var(--ease), border-color 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+
+.github-profile::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -20%;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 201, 156, 0.16), transparent 68%);
+  pointer-events: none;
+}
+
+.github-profile:hover {
+  transform: translateY(-5px);
+  border-color: rgba(231, 201, 156, 0.34);
+  box-shadow: 0 40px 70px -44px rgba(0, 0, 0, 1),
+    0 0 0 1px rgba(231, 201, 156, 0.12);
+}
+
+.github-profile-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  font-size: 1.35rem;
+  color: #17130c;
+  background: linear-gradient(160deg, #f6e3c4, var(--gold-deep));
+  box-shadow: 0 12px 26px -14px rgba(231, 201, 156, 0.9);
+}
+
+.github-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+
+.github-profile h3 {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.45rem;
+}
+
+.github-profile p {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--text-2);
+  max-width: 30ch;
+}
+
+.github-open {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.6rem;
+  font-size: 0.72rem;
+  color: var(--gold);
+  opacity: 0.65;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+
+.github-profile:hover .github-open {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Repository list ---------- */
+.github-repos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.github-repo {
+  position: relative;
+  display: block;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.024);
+  color: var(--text);
+  transition: transform 0.4s var(--ease), background 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.github-repo:hover {
+  transform: translateX(5px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(159, 185, 255, 0.26);
+}
+
+.repo-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+  color: var(--ice);
+}
+
+.repo-head svg:first-child {
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+.repo-head svg:last-child {
+  margin-left: auto;
+  font-size: 0.66rem;
+  opacity: 0.4;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.github-repo:hover .repo-head svg:last-child {
+  opacity: 0.9;
+  transform: translate(2px, -2px);
+}
+
+.repo-head h3 {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.github-repo p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-3);
+  margin-bottom: 0.75rem;
+}
+
+.repo-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  color: var(--text-2);
+}
+
+.repo-language i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(231, 201, 156, 0.6);
+}
+
+@media (max-width: 880px) {
+  .github-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .github-profile p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .github-profile {
+    padding: 1.5rem 1.35rem;
+  }
+
+  .github-open {
+    top: 1.2rem;
+    right: 1.2rem;
+  }
+}

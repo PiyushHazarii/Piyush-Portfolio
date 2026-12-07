@@ -3,56 +3,84 @@ import { useNavigate } from 'react-router-dom'
 import './SplashScreen.css'
 
 /* ────────────────────────────────────────────
-   Matrix rain canvas helper
+   Drifting light particles
 ──────────────────────────────────────────── */
-function useMatrixRain(canvasRef, enabled = true) {
+function useParticles(canvasRef) {
   useEffect(() => {
-    if (!enabled) return
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')
+    if (!ctx) return
 
-    const resize = () => {
-      canvas.width  = window.innerWidth
-      canvas.height = window.innerHeight
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let width = 0
+    let height = 0
+    let dpr = 1
+    let particles = []
+    let raf = 0
+
+    const build = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.75)
+      width = canvas.clientWidth
+      height = canvas.clientHeight
+      canvas.width = width * dpr
+      canvas.height = height * dpr
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      const count = Math.min(140, Math.round((width * height) / 14000))
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        z: Math.random() * 0.8 + 0.2,
+        r: Math.random() * 1.6 + 0.4,
+        drift: (Math.random() - 0.5) * 0.22,
+        rise: -(Math.random() * 0.26 + 0.05),
+        alpha: Math.random() * 0.5 + 0.15,
+      }))
     }
-    resize()
-    window.addEventListener('resize', resize)
-
-    const cols   = Math.floor(window.innerWidth / 16)
-    const drops  = Array(cols).fill(1)
-    const chars  = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ<>{}[]()#$%&'
 
     const draw = () => {
-      ctx.fillStyle = 'rgba(0,0,10,0.07)'
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.fillStyle = '#c8a96e'
-      ctx.font      = '14px JetBrains Mono, monospace'
+      ctx.clearRect(0, 0, width, height)
+      for (const p of particles) {
+        ctx.beginPath()
+        ctx.fillStyle = p.z > 0.62
+          ? `rgba(231, 201, 156, ${p.alpha})`
+          : `rgba(159, 185, 255, ${p.alpha * 0.8})`
+        ctx.arc(p.x, p.y, p.r * p.z + 0.3, 0, Math.PI * 2)
+        ctx.fill()
 
-      drops.forEach((y, i) => {
-        const ch = chars[Math.floor(Math.random() * chars.length)]
-        ctx.fillText(ch, i * 16, y * 16)
-        if (y * 16 > canvas.height && Math.random() > 0.975) drops[i] = 0
-        drops[i]++
-      })
+        p.y += p.rise * (reduce ? 0 : 1)
+        p.x += p.drift * (reduce ? 0 : 1)
+
+        if (p.y < -10) {
+          p.y = height + 10
+          p.x = Math.random() * width
+        }
+        if (p.x < -10) p.x = width + 10
+        if (p.x > width + 10) p.x = -10
+      }
+      raf = requestAnimationFrame(draw)
     }
 
-    const id = setInterval(draw, 45)
+    build()
+    draw()
+    window.addEventListener('resize', build)
+
     return () => {
-      clearInterval(id)
-      window.removeEventListener('resize', resize)
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', build)
     }
-  }, [canvasRef, enabled])
+  }, [canvasRef])
 }
 
 /* ────────────────────────────────────────────
    Typewriter hook
 ──────────────────────────────────────────── */
-function useTypewriter(text, speed = 55, startDelay = 400) {
+function useTypewriter(text, speed = 55, startDelay = 700) {
   const [displayed, setDisplayed] = useState('')
   useEffect(() => {
     setDisplayed('')
-    let i     = 0
+    let i = 0
     let timer
     const start = setTimeout(() => {
       timer = setInterval(() => {
@@ -61,7 +89,10 @@ function useTypewriter(text, speed = 55, startDelay = 400) {
         if (i >= text.length) clearInterval(timer)
       }, speed)
     }, startDelay)
-    return () => { clearTimeout(start); clearInterval(timer) }
+    return () => {
+      clearTimeout(start)
+      clearInterval(timer)
+    }
   }, [text, speed, startDelay])
   return displayed
 }
@@ -69,138 +100,89 @@ function useTypewriter(text, speed = 55, startDelay = 400) {
 /* ────────────────────────────────────────────
    SplashScreen component
 ──────────────────────────────────────────── */
-export default function SplashScreen({ isDarkMode = true, toggleTheme }) {
+export default function SplashScreen() {
   const navigate = useNavigate()
   const canvasRef = useRef(null)
-  useMatrixRain(canvasRef, isDarkMode) // hide matrix rain in light mode
+  useParticles(canvasRef)
 
-  const [exiting,    setExiting]    = useState(false)
-  const [wiping,     setWiping]     = useState(false)
-  const [progressPct, setProgressPct] = useState(0)
+  const [exiting, setExiting] = useState(false)
+  const [wiping, setWiping] = useState(false)
+  const [progress, setProgress] = useState(0)
 
   const tagline = useTypewriter(
-    '> Initializing portfolio.exe ... System ready.',
-    40,
-    1800
+    'Backend engineer building reliable systems and clean interfaces.',
+    26,
+    500
   )
 
-  /* Fake loading percentage synced with the CSS animation */
   useEffect(() => {
     const steps = [
-      { pct: 45,  delay: 1400 },
-      { pct: 72,  delay: 2000 },
-      { pct: 88,  delay: 2600 },
-      { pct: 100, delay: 3200 },
+      { pct: 38, delay: 260 },
+      { pct: 64, delay: 620 },
+      { pct: 86, delay: 980 },
+      { pct: 100, delay: 1340 },
     ]
-    const timers = steps.map(({ pct, delay }) =>
-      setTimeout(() => setProgressPct(pct), delay)
-    )
+    const timers = steps.map(({ pct, delay }) => setTimeout(() => setProgress(pct), delay))
     return () => timers.forEach(clearTimeout)
   }, [])
 
   const handleEnter = () => {
-    if (exiting) return
+    if (exiting || wiping) return
     setWiping(true)
-    // After wipe reveals fully → hide splash → navigate to home
-    setTimeout(() => {
-      setExiting(true)
-    }, 430)
-    setTimeout(() => {
-      navigate('/home')
-    }, 860)
+    setTimeout(() => setExiting(true), 420)
+    setTimeout(() => navigate('/home'), 880)
   }
 
   return (
     <>
-      {/* Green wipe overlay */}
       <div className={`splash-wipe${wiping ? ' active' : ''}`} />
 
-      <div className={`splash-screen${exiting ? ' exiting' : ''}${isDarkMode ? '' : ' splash-light'}`}>
-        {/* Matrix rain canvas */}
-        <canvas ref={canvasRef} className="splash-canvas" />
+      <div className={`splash-screen${exiting ? ' exiting' : ''}`}>
+        <canvas ref={canvasRef} className="splash-canvas" aria-hidden="true" />
+        <div className="splash-orb" aria-hidden="true" />
+        <div className="splash-vignette" aria-hidden="true" />
 
-        {/* Scanlines */}
-        <div className="splash-scanlines" />
-
-        {/* Vignette */}
-        <div className="splash-vignette" />
-
-        {/* Corner decorations */}
-        <div className="splash-corner tl" />
-        <div className="splash-corner tr" />
-        <div className="splash-corner bl" />
-        <div className="splash-corner br" />
-
-        {/* Theme Toggle — top right */}
-        {toggleTheme && (
-          <button
-            className="splash-theme-toggle"
-            onClick={toggleTheme}
-            title={isDarkMode ? 'Switch to Day Mode' : 'Switch to Dark Mode'}
-            aria-label="Toggle theme"
-          >
-            {isDarkMode ? '☀️' : '🌙'}
-          </button>
-        )}
-
-        {/* Main content */}
         <div className="splash-content">
+          <span className="splash-monogram">PH</span>
 
-          {/* Boot bar */}
-          <div className="splash-boot-bar">
-            PIYUSH_OS v2.0.26 &nbsp;|&nbsp; BOOT SEQUENCE INITIATED &nbsp;|&nbsp; ALL SYSTEMS NOMINAL
-          </div>
+          <h1 className="splash-title">Piyush Hazari</h1>
 
-          {/* ASCII art row */}
-          <div className="splash-ascii-top" aria-hidden="true">
-            {`╔══════════════════════════════════════╗\n║  LOADING PORTFOLIO.EXE  ░░░░░░░░░░░  ║\n╚══════════════════════════════════════╝`}
-          </div>
-
-          {/* Glitchy name */}
-          <h1 className="splash-title" data-text="PIYUSH">
-            PIYUSH
-          </h1>
-
-          {/* Subtitle */}
-          <p className="splash-subtitle">◈ &nbsp; Full-Stack Developer &nbsp; ◈</p>
-
-          {/* Status chips */}
-          <div className="splash-chips">
-            <span className="splash-chip">[ JAVA ]</span>
-            <span className="splash-chip">[ REACT ]</span>
-            <span className="splash-chip">[ SPRING BOOT ]</span>
-          </div>
-
-          {/* Typewriter tagline */}
-          <p className="splash-tagline">
-            <span>{tagline}</span>
-            <span className="cursor" />
+          <p className="splash-subtitle">
+            <span className="splash-rule" aria-hidden="true" />
+            Java · Spring Boot · Microservices
+            <span className="splash-rule" aria-hidden="true" />
           </p>
 
-          {/* Progress bar */}
+          <p className="splash-tagline">
+            <span>{tagline}</span>
+            <span className="splash-caret" aria-hidden="true" />
+          </p>
+
           <div className="splash-progress-wrap">
-            <div className="splash-progress-label">
-              <span>INITIALIZING MODULES</span>
-              <span>{progressPct}%</span>
-            </div>
             <div className="splash-progress-track">
-              <div className="splash-progress-fill" />
+              <div className="splash-progress-fill" style={{ width: `${progress}%` }} />
             </div>
+            <span className="splash-progress-label">
+              {progress < 100 ? `Preparing experience — ${progress}%` : 'Ready'}
+            </span>
           </div>
 
-          {/* ── THE RETRO ENTER BUTTON ── */}
-          <div className="splash-btn-wrap">
-            <button
-              id="splash-enter-btn"
-              className="splash-enter-btn"
-              onClick={handleEnter}
-              aria-label="Enter Portfolio"
-            >
-              ▶ &nbsp;EXPLORE PIYUSH'S PORTFOLIO
-              <span className="btn-arrow">»</span>
-            </button>
-          </div>
+          <button
+            id="splash-enter-btn"
+            className="splash-enter-btn"
+            onClick={handleEnter}
+            aria-label="Enter portfolio"
+          >
+            Enter portfolio
+            <span className="splash-enter-arrow" aria-hidden="true">
+              →
+            </span>
+          </button>
+        </div>
 
+        <div className="splash-foot">
+          <span>Bhubaneswar, India</span>
+          <span>Portfolio © {new Date().getFullYear()}</span>
         </div>
       </div>
     </>

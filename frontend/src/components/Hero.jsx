@@ -1,146 +1,157 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { FaGithub, FaLinkedin, FaEnvelope, FaDownload, FaChevronDown } from 'react-icons/fa'
 import './Hero.css'
 
-const TITLES = ['Backend Developer', 'Java Engineer', 'Spring Boot Specialist', 'Cloud Enthusiast', 'Problem Solver']
+const Scene3D = lazy(() => import('./Scene3D'))
 
-function MatrixRain({ canvasRef }) {
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    canvas.width = window.innerWidth
-    canvas.height = window.innerHeight
-
-    const fontSize = 14
-    const cols = Math.floor(canvas.width / fontSize)
-    const drops = Array(cols).fill(1)
-    const chars = '01アイウエオカキクケコJAVASPRINGBOOT</>[]{}()=>'
-
-    const draw = () => {
-      ctx.fillStyle = 'rgba(10,10,15,0.05)'
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.fillStyle = 'rgba(200,169,110,0.4)'
-      ctx.font = `${fontSize}px JetBrains Mono`
-
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)]
-        ctx.fillText(text, i * fontSize, drops[i] * fontSize)
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0
-        drops[i]++
-      }
-    }
-
-    const interval = setInterval(draw, 50)
-    const handleResize = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
-    }
-    window.addEventListener('resize', handleResize)
-    return () => { clearInterval(interval); window.removeEventListener('resize', handleResize) }
-  }, [canvasRef])
-  return null
-}
+const TITLES = [
+  'Java Backend Engineer',
+  'Spring Boot Developer',
+  'Microservices Engineer',
+  'Distributed Systems Builder',
+]
 
 function Hero() {
-  const canvasRef = useRef(null)
   const [titleIndex, setTitleIndex] = useState(0)
   const [displayText, setDisplayText] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
 
-  // Typewriter effect
   useEffect(() => {
     const current = TITLES[titleIndex]
-    const speed = isDeleting ? 60 : 100
+    const speed = isDeleting ? 45 : 75
 
     if (!isDeleting && displayText === current) {
       const pause = setTimeout(() => setIsDeleting(true), 1800)
       return () => clearTimeout(pause)
     }
     if (isDeleting && displayText === '') {
-      setIsDeleting(false)
-      setTitleIndex((i) => (i + 1) % TITLES.length)
-      return
+      const next = setTimeout(() => {
+        setIsDeleting(false)
+        setTitleIndex((i) => (i + 1) % TITLES.length)
+      }, 220)
+      return () => clearTimeout(next)
     }
-
     const timer = setTimeout(() => {
       setDisplayText(
-        isDeleting ? current.slice(0, displayText.length - 1) : current.slice(0, displayText.length + 1)
+        isDeleting ? displayText.slice(0, -1) : current.slice(0, displayText.length + 1)
       )
     }, speed)
     return () => clearTimeout(timer)
   }, [displayText, isDeleting, titleIndex])
 
+  const scrollTo = (id) => (event) => {
+    event.preventDefault()
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
-    <section id="hero" className="hero-section">
-      <canvas ref={canvasRef} className="matrix-canvas" />
-      <MatrixRain canvasRef={canvasRef} />
+    <section id="hero" className="hero">
+      <div className="hero-backdrop" aria-hidden="true">
+        <div className="hero-grid-lines" />
+      </div>
 
-      <div className="hero-content">
-        <div className="hero-badge">
-          <span className="badge-dot" />
-          <span>Available for opportunities</span>
-        </div>
-
-        <div className="hero-name-wrapper">
-          <p className="hero-greeting">$ whoami</p>
-          <h1 className="hero-name glitch" data-text="Piyush Hazari">Piyush Hazari</h1>
-        </div>
-
-        <div className="hero-title-wrapper">
-          <span className="title-prefix">&gt;&gt; </span>
-          <span className="hero-title">{displayText}</span>
-          <span className="cursor" />
-        </div>
-
-        <p className="hero-description">
-          CSE student passionate about building robust backend systems with{' '}
-          <span className="highlight-green">Java & Spring Boot</span>,
-          designing scalable <span className="highlight-amber">microservices</span>,
-          and deploying to the <span className="highlight-cyan">cloud</span>.
-        </p>
-
-        <div className="hero-actions">
-          <a href="#projects" className="btn btn-primary" onClick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) }}>
-            View Projects
-          </a>
-          <a href="#contact" className="btn btn-secondary" onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) }}>
-            Contact Me
-          </a>
-        </div>
-
-        <div className="hero-social">
-          <a href="https://github.com/PiyushHazarii" target="_blank" rel="noopener noreferrer" className="social-btn" title="GitHub">
-            <FaGithub />
-          </a>
-          <a href="https://www.linkedin.com/in/piyush-hazari-b338952a1/" target="_blank" rel="noopener noreferrer" className="social-btn" title="LinkedIn">
-            <FaLinkedin />
-          </a>
-          <a href="mailto:mepiyushhazari@gmail.com" className="social-btn" title="Email">
-            <FaEnvelope />
-          </a>
-        </div>
-
-        <div className="hero-stats">
-          <div className="stat-item">
-            <span className="stat-num">5+</span>
-            <span className="stat-label">Projects</span>
+      <div className="container hero-inner">
+        <div className="hero-copy">
+          <div className="hero-status">
+            <span className="status-dot" />
+            Open to backend engineering opportunities
           </div>
-          <div className="stat-divider" />
-          <div className="stat-item">
-            <span className="stat-num">1+</span>
-            <span className="stat-label">Experience</span>
+
+          <h1 className="hero-title">
+            Piyush <span className="hero-title-accent">Hazari</span>
+          </h1>
+
+          <div className="hero-role-line">
+            <span className="role-slash">/</span>
+            <span className="hero-role">{displayText}</span>
+            <span className="role-caret" />
           </div>
-          <div className="stat-divider" />
-          <div className="stat-item">
-            <span className="stat-num">8.1</span>
-            <span className="stat-label">GPA</span>
+
+          <p className="hero-lede">
+            I engineer reliable backend systems with{' '}
+            <span className="accent-gold">Java and Spring Boot</span>, scalable{' '}
+            <span className="accent-ice">microservices</span>, and thoughtful distributed-system
+            design. Currently building production software at ByteIQ Analytics.
+          </p>
+
+          <div className="hero-cta">
+            <a href="#projects" className="btn btn-primary" onClick={scrollTo('projects')}>
+              Explore my work
+            </a>
+            <a
+              href="/Piyush_Resume.pdf"
+              download="Piyush-Hazari-Resume.pdf"
+              className="btn btn-ghost"
+            >
+              <FaDownload className="cta-icon" />
+              Download résumé
+            </a>
+          </div>
+
+          <div className="hero-social">
+            <a
+              href="https://github.com/PiyushHazarii"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-btn"
+              aria-label="GitHub"
+            >
+              <FaGithub />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/piyush-hazari-b338952a1/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-btn"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedin />
+            </a>
+            <a href="mailto:mepiyushhazari@gmail.com" className="social-btn" aria-label="Email">
+              <FaEnvelope />
+            </a>
+            <span className="social-hint">Bhubaneswar, India · UTC+5:30</span>
+          </div>
+        </div>
+
+        <div className="hero-stage">
+          <div className="stage-halo" aria-hidden="true" />
+          <div className="stage-canvas">
+            <Suspense fallback={<div className="stage-skeleton" />}>
+              <Scene3D />
+            </Suspense>
+          </div>
+
+          <span className="stage-chip stage-chip-a">Spring Boot</span>
+          <span className="stage-chip stage-chip-b">Microservices</span>
+          <span className="stage-chip stage-chip-c">AWS</span>
+        </div>
+      </div>
+
+      <div className="container">
+        <div className="hero-metrics">
+          <div className="metric">
+            <span className="metric-value">1+</span>
+            <span className="metric-label">Years in production</span>
+          </div>
+          <div className="metric">
+            <span className="metric-value">8.1</span>
+            <span className="metric-label">B.Tech GPA / 10</span>
+          </div>
+          <div className="metric">
+            <span className="metric-value">2026</span>
+            <span className="metric-label">Graduating</span>
+          </div>
+          <div className="metric">
+            <span className="metric-value">4</span>
+            <span className="metric-label">Shipped projects</span>
           </div>
         </div>
       </div>
 
-      <a className="scroll-down" href="#about" onClick={(e) => { e.preventDefault(); document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) }}>
-        <FaChevronDown className="bounce" />
+      <a className="hero-scroll" href="#about" onClick={scrollTo('about')} aria-label="Scroll to About">
+        <span>Scroll</span>
+        <FaChevronDown className="scroll-icon" />
       </a>
     </section>
   )

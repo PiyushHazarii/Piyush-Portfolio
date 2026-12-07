@@ -1,84 +1,93 @@
 import { useInView } from 'react-intersection-observer'
+import {
+  FaJava,
+  FaReact,
+  FaDatabase,
+  FaCloud,
+  FaTools,
+  FaRobot,
+} from 'react-icons/fa'
+import Tilt3D from './Tilt3D'
 import './Skills.css'
 
 const skillGroups = [
   {
     category: 'Languages',
-    prefix: 'lang',
-    color: 'green',
-    skills: ['Java', 'Python', 'JavaScript', 'React'],
+    icon: <FaJava />,
+    accent: 'gold',
+    items: ['Java', 'Python', 'JavaScript', 'React'],
   },
   {
     category: 'Web Technologies',
-    prefix: 'web',
-    color: 'amber',
-    skills: ['Spring Boot', 'Spring Data JPA', 'Microservices', 'FastAPI (CRUD)', 'OAuth 2.0'],
+    icon: <FaReact />,
+    accent: 'ice',
+    items: ['Spring Boot', 'Spring Data JPA', 'Microservices', 'FastAPI (CRUD)', 'OAuth 2.0'],
   },
   {
     category: 'Databases',
-    prefix: 'db',
-    color: 'cyan',
-    skills: ['MySQL', 'PostgreSQL', 'Redis'],
+    icon: <FaDatabase />,
+    accent: 'violet',
+    items: ['MySQL', 'PostgreSQL', 'Redis'],
   },
   {
     category: 'Tools',
-    prefix: 'tools',
-    color: 'purple',
-    skills: ['Git', 'GitHub', 'Docker', 'Nginx', 'Linux (Ubuntu)'],
+    icon: <FaTools />,
+    accent: 'gold',
+    items: ['Git', 'GitHub', 'Docker', 'Nginx', 'Linux (Ubuntu)'],
   },
   {
     category: 'Cloud & Deployment',
-    prefix: 'cloud',
-    color: 'amber',
-    skills: ['AWS (EC2, S3, RDS)', 'CloudFront (CDN)', 'Load Balancer', 'ACM', 'VPS'],
+    icon: <FaCloud />,
+    accent: 'ice',
+    items: ['AWS (EC2, S3, RDS)', 'CloudFront (CDN)', 'Load Balancer', 'ACM', 'VPS'],
   },
   {
     category: 'AI',
-    prefix: 'ai',
-    color: 'cyan',
-    skills: ['Generative AI', 'Google Gemini', 'OpenAI APIs'],
+    icon: <FaRobot />,
+    accent: 'violet',
+    items: ['Generative AI', 'Google Gemini', 'OpenAI APIs'],
   },
 ]
-
-function SkillBar({ skill, color, delay }) {
-  return (
-    <div className={`skill-tag tag tag-${color}`} style={{ animationDelay: `${delay}ms` }}>
-      {skill}
-    </div>
-  )
-}
 
 function Skills() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
 
   return (
-    <section id="skills" className="section skills-section">
+    <section id="skills" className="section skills">
       <div className="container">
-        <div className={`skills-wrapper ${inView ? 'visible' : ''}`} ref={ref}>
-          <h2 className="section-title">Technical Skills</h2>
-          <p className="section-subtitle">// skills --list-all</p>
-          <div className="section-line" />
+        <div ref={ref} className={`reveal-3d ${inView ? 'visible' : ''}`}>
+          <header className="section-head">
+            <span className="eyebrow">02 — Capabilities</span>
+            <h2 className="section-title">
+              The stack I <em>build with</em>
+            </h2>
+            <p className="section-subtitle">
+              Depth in the Java ecosystem, with enough breadth across data, tooling and AI to ship a
+              product end to end.
+            </p>
+          </header>
 
           <div className="skills-grid">
-            {skillGroups.map((group, gi) => (
-              <div className="skill-group terminal-window" key={group.category}>
-                <div className="terminal-header">
-                  <span className="terminal-dot dot-red" />
-                  <span className="terminal-dot dot-yellow" />
-                  <span className="terminal-dot dot-green" />
-                  <span className="terminal-title">{group.prefix}.config</span>
+            {skillGroups.map((group, index) => (
+              <Tilt3D
+                key={group.category}
+                className={`glass skill-card accent-${group.accent}`}
+                intensity={8}
+                style={{ transitionDelay: `${index * 60}ms` }}
+              >
+                <div className="skill-head">
+                  <span className={`skill-icon accent-${group.accent}`}>{group.icon}</span>
+                  <h3>{group.category}</h3>
+                  <span className="skill-count">{group.items.length}</span>
                 </div>
-                <div className="terminal-body skill-group-body">
-                  <div className={`skill-category-label sk-${group.color}`}>
-                    [{group.category}]
-                  </div>
-                  <div className="skill-tags">
-                    {group.skills.map((skill, si) => (
-                      <SkillBar key={skill} skill={skill} color={group.color} delay={(gi * 100) + (si * 60)} />
-                    ))}
-                  </div>
+                <div className="skill-tags">
+                  {group.items.map((item) => (
+                    <span key={item} className={`tag tag-${group.accent}`}>
+                      {item}
+                    </span>
+                  ))}
                 </div>
-              </div>
+              </Tilt3D>
             ))}
           </div>
         </div>

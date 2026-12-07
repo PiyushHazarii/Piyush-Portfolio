@@ -1,5 +1,6 @@
 import { useInView } from 'react-intersection-observer'
 import { FaBriefcase, FaCalendarAlt, FaMapMarkerAlt } from 'react-icons/fa'
+import Tilt3D from './Tilt3D'
 import './Experience.css'
 
 const experiences = [
@@ -15,88 +16,93 @@ const experiences = [
       'Integrated the Razorpay payment gateway and Executed an idempotency filter to prevent duplicate payment processing and ensure transaction reliability.',
       'Handled exception management in filters by implementing proper exception propagation so that errors occurring inside filters can be handled by the application’s global exception handling mechanism.',
       'Designed and Applied a Global Exception Handler to centrally manage and standardize error responses across the entire application.',
-      'Built an AI-powered news generation service that uses Google Gemini 4.0 to generate industry-specific news based on company and industry inputs.',
       'Incorporated Liquibase for database schema versioning and automated data migration across different environments.',
       'Enforced an email notification service using the Java Mail API with SMTP for sending system notifications.',
       'Utilized Java 8 features such as Streams, Lambda Expressions, and Method References to write cleaner and more efficient code.',
     ],
-    tags: ['Java 8', 'Spring Boot', 'Razorpay', 'Gemini 4.0', 'Liquibase', 'Microservices'],
+    tags: ['Java 8', 'Spring Boot', 'Razorpay', 'Liquibase', 'Microservices'],
   },
 ]
 
 function Experience() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.08 })
 
   return (
     <section id="experience" className="section experience-section">
       <div className="container">
-        <div className={`exp-wrapper ${inView ? 'visible' : ''}`} ref={ref}>
-          <h2 className="section-title">Experience</h2>
-          <p className="section-subtitle">// git log --work-history</p>
-          <div className="section-line" />
+        <div className="section-head">
+          <span className="eyebrow">Experience</span>
+          <h2 className="section-title">
+            Building systems that <em>hold up</em> in production.
+          </h2>
+          <p className="section-subtitle">
+            Backend engineering on a live enterprise product — payments, data
+            migrations and error handling that have to be right the first time.
+          </p>
+        </div>
 
-          <div className="timeline">
-            {experiences.map((exp, i) => (
-              <div className="timeline-item" key={exp.id}>
-                <div className="timeline-dot" />
-                <div className="timeline-line" />
+        <div ref={ref} className={`timeline ${inView ? 'visible' : ''}`}>
+          {experiences.map((exp) => (
+            <article className="timeline-item" key={exp.id}>
+              <div className="timeline-rail" aria-hidden="true">
+                <span className="timeline-node" />
+              </div>
 
-                <div className="exp-card terminal-window">
-                  <div className="terminal-header">
-                    <span className="terminal-dot dot-red" />
-                    <span className="terminal-dot dot-yellow" />
-                    <span className="terminal-dot dot-green" />
-                    <span className="terminal-title">experience_{i + 1}.log</span>
+              <Tilt3D className="exp-card glass" intensity={5}>
+                <div className="exp-top">
+                  <div>
+                    <span className="exp-badge">
+                      <span className="exp-badge-dot" />
+                      {exp.type}
+                    </span>
+                    <h3 className="exp-role">{exp.role}</h3>
+                    <p className="exp-company">
+                      <FaBriefcase aria-hidden="true" />
+                      {exp.company}
+                    </p>
                   </div>
-                  <div className="terminal-body">
-                    <div className="exp-meta">
-                      <div className="exp-role">{exp.role}</div>
-                      <div className="exp-company">
-                        <FaBriefcase className="exp-icon" />
-                        {exp.company}
-                      </div>
-                      <div className="exp-details">
-                        <span>
-                          <FaCalendarAlt className="exp-icon" />
-                          {exp.duration}
-                        </span>
-                        <span>
-                          <FaMapMarkerAlt className="exp-icon" />
-                          {exp.location}
-                        </span>
-                        <span className="exp-type-badge">{exp.type}</span>
-                      </div>
-                    </div>
-
-                    <div className="exp-highlights">
-                      {exp.highlights.map((h, hi) => (
-                        <div className="exp-highlight" key={hi}>
-                          <span className="hl-prefix">[INFO]</span>
-                          <span className="hl-text">{h}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="exp-tags">
-                      {exp.tags.map((t) => (
-                        <span key={t} className="tag tag-green">{t}</span>
-                      ))}
-                    </div>
+                  <div className="exp-meta">
+                    <span>
+                      <FaCalendarAlt aria-hidden="true" />
+                      {exp.duration}
+                    </span>
+                    <span>
+                      <FaMapMarkerAlt aria-hidden="true" />
+                      {exp.location}
+                    </span>
                   </div>
                 </div>
-              </div>
-            ))}
 
-            {/* Future entry placeholder */}
-            <div className="timeline-item future">
-              <div className="timeline-dot pulse" />
-              <div className="exp-card future-card">
-                <span className="future-text">
-                  <span className="cursor" />{' '}Your next great opportunity...
-                </span>
-              </div>
+                <div className="exp-divider" />
+
+                <ul className="exp-highlights">
+                  {exp.highlights.map((h, hi) => (
+                    <li className="exp-highlight" key={hi}>
+                      <span className="hl-marker" aria-hidden="true" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="exp-tags">
+                  {exp.tags.map((t) => (
+                    <span key={t} className="tag tag-gold">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </Tilt3D>
+            </article>
+          ))}
+
+          <article className="timeline-item future">
+            <div className="timeline-rail" aria-hidden="true">
+              <span className="timeline-node pulse" />
             </div>
-          </div>
+            <div className="exp-future">
+              <span className="future-text">Your next great opportunity…</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>

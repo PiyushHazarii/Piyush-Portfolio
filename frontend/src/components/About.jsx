@@ -1,107 +1,107 @@
 import { useInView } from 'react-intersection-observer'
-import { FaUser, FaCode, FaServer, FaMapMarkerAlt, FaEnvelope, FaPhone } from 'react-icons/fa'
+import { FaServer, FaCode, FaLayerGroup, FaMapMarkerAlt, FaEnvelope, FaPhone } from 'react-icons/fa'
+import Tilt3D from './Tilt3D'
 import './About.css'
 
 function About() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.12 })
 
   return (
-    <section id="about" className="section">
+    <section id="about" className="section about">
       <div className="container">
-        <div className={`about-wrapper ${inView ? 'visible' : ''}`} ref={ref}>
-          <div className="section-title-group">
-            <h2 className="section-title">About Me</h2>
-            <p className="section-subtitle">// init profile.json</p>
-            <div className="section-line" />
-          </div>
+        <div ref={ref} className={`about-inner reveal-3d ${inView ? 'visible' : ''}`}>
+          <header className="section-head">
+            <span className="eyebrow">01 — Profile</span>
+            <h2 className="section-title">
+              Backend engineering, <em>built to last</em>
+            </h2>
+            <p className="section-subtitle">
+              A computer science engineer who cares about the parts users never see — clean APIs,
+              predictable data flow and systems that stay healthy under load.
+            </p>
+          </header>
 
           <div className="about-grid">
-            {/* Terminal window with summary */}
-            <div className="terminal-window about-terminal">
-              <div className="terminal-header">
-                <span className="terminal-dot dot-red" />
-                <span className="terminal-dot dot-yellow" />
-                <span className="terminal-dot dot-green" />
-                <span className="terminal-title">profile.json — about</span>
-              </div>
-              <div className="terminal-body">
-                <div className="json-output">
-                  <span className="json-brace">{'{'}</span>
-                  <div className="json-line"><span className="json-key">"name"</span>: <span className="json-str">"Piyush Hazari"</span>,</div>
-                  <div className="json-line"><span className="json-key">"role"</span>: <span className="json-str">"Backend Developer"</span>,</div>
-                  <div className="json-line"><span className="json-key">"focus"</span>: <span className="json-str">"Java & Spring Boot"</span>,</div>
-                  <div className="json-line"><span className="json-key">"location"</span>: <span className="json-str">"Bhubaneswar, Odisha"</span>,</div>
-                  <div className="json-line"><span className="json-key">"status"</span>: <span className="json-str">"CSE Student (2026)"</span>,</div>
-                  <div className="json-line">
-                    <span className="json-key">"interests"</span>: [
-                    <div className="json-array">
-                      <span className="json-str">"Microservices"</span>,
-                      <span className="json-str">"Cloud (AWS)"</span>,
-                      <span className="json-str">"AI Integration"</span>,
-                      <span className="json-str">"Problem Solving"</span>
-                    </div>
-                    ],
-                  </div>
-                  <div className="json-line">
-                    <span className="json-key">"available"</span>: <span className="json-bool">true</span>
-                  </div>
-                  <span className="json-brace">{'}'}</span>
-                </div>
-                <div className="terminal-prompt">
-                  <span className="prompt-user">piyush@portfolio</span>
-                  <span className="prompt-sep">:</span>
-                  <span className="prompt-dir">~</span>
-                  <span className="prompt-sym">$</span>
-                  <span className="cursor" />
+            <Tilt3D className="glass about-card" intensity={7}>
+              <div className="about-identity">
+                <span className="about-avatar">PH</span>
+                <div>
+                  <h3 className="about-name">Piyush Hazari</h3>
+                  <p className="about-role">Java · Spring Boot · Microservices</p>
                 </div>
               </div>
-            </div>
 
-            {/* Summary & Info */}
-            <div className="about-info">
+              <dl className="about-facts">
+                <div className="fact-row">
+                  <dt>Location</dt>
+                  <dd>Bhubaneswar, Odisha</dd>
+                </div>
+                <div className="fact-row">
+                  <dt>Education</dt>
+                  <dd>B.Tech CSE, 2026</dd>
+                </div>
+                <div className="fact-row">
+                  <dt>Focus</dt>
+                  <dd>Distributed backends</dd>
+                </div>
+                <div className="fact-row">
+                  <dt>Currently</dt>
+                  <dd>Product Engineer Trainee</dd>
+                </div>
+              </dl>
+
+              <div className="about-availability">
+                <span className="availability-dot" />
+                Available for full-time roles &amp; internships
+              </div>
+            </Tilt3D>
+
+            <div className="about-body">
               <p className="about-summary">
-                Computer Science Engineering student with strong skills in <span className="highlight-green">Java</span> and{' '}
-                <span className="highlight-green">Spring Boot</span>, focused on backend development. Experienced in building
-                RESTful APIs, integrating databases (<span className="highlight-amber">MySQL, PostgreSQL, Redis</span>), and applying
+                Computer Science Engineering student with strong skills in{' '}
+                <span className="accent-gold">Java</span> and{' '}
+                <span className="accent-gold">Spring Boot</span>, focused on backend development.
+                Experienced in building RESTful APIs, integrating databases (
+                <span className="accent-ice">MySQL, PostgreSQL, Redis</span>), and applying
                 problem-solving skills through projects and platforms like LeetCode and HackerRank.
               </p>
 
-              <div className="about-contact-info">
-                <div className="contact-info-item">
-                  <FaMapMarkerAlt className="ci-icon" />
-                  <span>Bhubaneswar, Odisha, India</span>
-                </div>
-                <div className="contact-info-item">
-                  <FaEnvelope className="ci-icon" />
+              <ul className="about-contact">
+                <li>
+                  <FaMapMarkerAlt />
+                  Bhubaneswar, Odisha, India
+                </li>
+                <li>
+                  <FaEnvelope />
                   <a href="mailto:mepiyushhazari@gmail.com">mepiyushhazari@gmail.com</a>
-                </div>
-                <div className="contact-info-item">
-                  <FaPhone className="ci-icon" />
-                  <span>+91 8340207707</span>
-                </div>
-              </div>
+                </li>
+                <li>
+                  <FaPhone />
+                  <a href="tel:+918340207707">+91 83402 07707</a>
+                </li>
+              </ul>
 
-              <div className="about-cards">
-                <div className="about-card">
-                  <FaServer className="ac-icon" />
-                  <div>
-                    <div className="ac-title">Backend</div>
-                    <div className="ac-desc">Spring Boot, REST APIs, JWT</div>
-                  </div>
+              <div className="about-pillars">
+                <div className="pillar">
+                  <span className="pillar-icon">
+                    <FaServer />
+                  </span>
+                  <h4>Backend</h4>
+                  <p>Spring Boot, REST APIs, JWT, OAuth 2.0</p>
                 </div>
-                <div className="about-card">
-                  <FaCode className="ac-icon amber" />
-                  <div>
-                    <div className="ac-title">Code</div>
-                    <div className="ac-desc">Java 8+, Python, JS, React</div>
-                  </div>
+                <div className="pillar">
+                  <span className="pillar-icon ice">
+                    <FaCode />
+                  </span>
+                  <h4>Code</h4>
+                  <p>Java 8+, Python, JavaScript, React</p>
                 </div>
-                <div className="about-card">
-                  <FaUser className="ac-icon cyan" />
-                  <div>
-                    <div className="ac-title">Learner</div>
-                    <div className="ac-desc">Always growing & building</div>
-                  </div>
+                <div className="pillar">
+                  <span className="pillar-icon violet">
+                    <FaLayerGroup />
+                  </span>
+                  <h4>Systems</h4>
+                  <p>Microservices, Docker, Nginx, AWS</p>
                 </div>
               </div>
             </div>
