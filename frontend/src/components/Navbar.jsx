@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { FaBars, FaTimes, FaArrowDown } from 'react-icons/fa'
+import { FaBars, FaTimes, FaArrowDown, FaSun, FaMoon } from 'react-icons/fa'
+import { useTheme } from '../theme'
 import './Navbar.css'
 
 const navLinks = [
@@ -19,6 +20,7 @@ function Navbar({ activeSection }) {
   const [dockVisible, setDockVisible] = useState(false)
   const [progress, setProgress] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { theme, toggle: toggleTheme } = useTheme()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -78,6 +80,16 @@ function Navbar({ activeSection }) {
         </div>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            {theme === 'dark' ? <FaSun /> : <FaMoon />}
+          </button>
+
           <a
             href="/Piyush_Resume.pdf"
             download="Piyush-Hazari-Resume.pdf"

@@ -55,10 +55,10 @@ const TECH_FACES = [
 const FACET_PX = 256
 
 /**
- * Draws one face plate: a soft glow, the brand mark and a small label.
- * The mark is rasterised from the react-icons SVG so it stays crisp.
+ * Draws one round tech medallion: a dark disc, a hairline accent ring and the
+ * brand mark. The mark is rasterised from the react-icons SVG so it stays crisp.
  */
-function createFaceTexture({ name, Icon, color }) {
+function createFaceTexture({ Icon, color }) {
   const canvas = document.createElement('canvas')
   canvas.width = FACET_PX
   canvas.height = FACET_PX
@@ -69,8 +69,8 @@ function createFaceTexture({ name, Icon, color }) {
   texture.anisotropy = 4
 
   const cx = 128
-  const cy = 124
-  const radius = 104
+  const cy = 128
+  const radius = 119
 
   // Soft halo behind the badge
   const glow = ctx.createRadialGradient(cx, cy, 12, cx, cy, 150)
@@ -80,30 +80,22 @@ function createFaceTexture({ name, Icon, color }) {
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, FACET_PX, FACET_PX)
 
-  // Circular wash — kept inside the triangle's inscribed circle so no mark
-  // ever spills across an edge onto a neighbouring face. No hard disc or ring,
-  // so the facet shading still reads through the mark.
-  const wash = ctx.createRadialGradient(cx, cy, 2, cx, cy, radius)
-  wash.addColorStop(0, 'rgba(7, 9, 15, 0.55)')
-  wash.addColorStop(0.72, 'rgba(7, 9, 15, 0.32)')
-  wash.addColorStop(1, 'rgba(7, 9, 15, 0)')
+  // Round chip: an opaque disc with a hairline accent ring, so the badge reads
+  // as one clean circle over the faceted shell.
   ctx.beginPath()
   ctx.arc(cx, cy, radius, 0, Math.PI * 2)
-  ctx.fillStyle = wash
+  ctx.fillStyle = 'rgba(8, 11, 18, 0.92)'
   ctx.fill()
 
-  // Label under the mark, kept well inside the ring
-  ctx.fillStyle = color
-  ctx.globalAlpha = 0.95
-  ctx.font = '600 20px "JetBrains Mono", ui-monospace, monospace'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillText(name.toUpperCase(), cx, cy + 50, 128)
+  ctx.lineWidth = 2.5
+  ctx.globalAlpha = 0.55
+  ctx.strokeStyle = color
+  ctx.stroke()
   ctx.globalAlpha = 1
 
   let markup
   try {
-    markup = renderToStaticMarkup(createElement(Icon, { color, size: 92 }))
+    markup = renderToStaticMarkup(createElement(Icon, { color, size: 132 }))
   } catch {
     return texture
   }
@@ -111,7 +103,7 @@ function createFaceTexture({ name, Icon, color }) {
   const img = new Image()
   img.decoding = 'async'
   img.onload = () => {
-    ctx.drawImage(img, cx - 46, cy - 58, 92, 92)
+    ctx.drawImage(img, cx - 66, cy - 66, 132, 132)
     texture.needsUpdate = true
   }
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`
@@ -166,8 +158,10 @@ export default function Scene3D() {
       return item
     }
 
-    // Detail 0 keeps exactly 20 flat faces — one tech mark per face.
-    const coreGeo = track(new THREE.IcosahedronGeometry(1.45, 0))
+    // Detail 1 rounds the silhouette into a geodesic sphere while the facets
+    // stay large enough to keep the gem-like shading.
+    const CORE_RADIUS = 1.45
+    const coreGeo = track(new THREE.IcosahedronGeometry(CORE_RADIUS, 1))
     const coreMat = track(
       new THREE.MeshStandardMaterial({
         color: 0x0a0d14,
@@ -184,46 +178,47 @@ export default function Scene3D() {
       new THREE.LineBasicMaterial({
         color: 0xe7c99c,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.6,
       })
     )
     const edges = new THREE.LineSegments(edgeGeo, edgeMat)
     core.add(edges)
 
-    /* ---------- Tech marks, one per triangle ---------- */
-    const facePos = coreGeo.getAttribute('position')
+    /* ---------- Tech medallions — 20 centres spread evenly over the sphere ----------
+       Sprites stay camera-facing, so every mark stays a perfect circle while
+       the shell spins instead of flattening into ellipses at the horizon. */
+    const anchors = new THREE.IcosahedronGeometry(1, 0)
+    const anchorPos = anchors.getAttribute('position')
     const a = new THREE.Vector3()
     const b = new THREE.Vector3()
     const c = new THREE.Vector3()
-    const centroid = new THREE.Vector3()
     const normal = new THREE.Vector3()
-    const plateGeo = track(new THREE.PlaneGeometry(0.9, 0.9))
-    const forward = new THREE.Vector3(0, 0, 1)
 
-    for (let f = 0; f < facePos.count / 3; f += 1) {
-      a.fromBufferAttribute(facePos, f * 3)
-      b.fromBufferAttribute(facePos, f * 3 + 1)
-      c.fromBufferAttribute(facePos, f * 3 + 2)
+    for (let f = 0; f < anchorPos.count / 3; f += 1) {
+      a.fromBufferAttribute(anchorPos, f * 3)
+      b.fromBufferAttribute(anchorPos, f * 3 + 1)
+      c.fromBufferAttribute(anchorPos, f * 3 + 2)
 
-      centroid.copy(a).add(b).add(c).divideScalar(3)
-      normal.copy(centroid).normalize()
+      // Direction of each base-icosahedron triangle — evenly spaced anchors
+      normal.copy(a).add(b).add(c).divideScalar(3).normalize()
 
       const texture = track(createFaceTexture(TECH_FACES[f % TECH_FACES.length]))
       const plateMat = track(
-        new THREE.MeshBasicMaterial({
+        new THREE.SpriteMaterial({
           map: texture,
           transparent: true,
           depthWrite: false,
-          side: THREE.FrontSide,
         })
       )
 
-      const plate = new THREE.Mesh(plateGeo, plateMat)
-      plate.position.copy(centroid).addScaledVector(normal, 0.016)
-      plate.quaternion.setFromUnitVectors(forward, normal)
+      const plate = new THREE.Sprite(plateMat)
+      plate.position.copy(normal).multiplyScalar(CORE_RADIUS + 0.02)
+      plate.scale.setScalar(0.58)
       plate.renderOrder = 1
       root.add(plate)
     }
+
+    anchors.dispose()
 
     // Inner wire shell — gives the crystal visible internal structure
     const innerGeo = track(new THREE.IcosahedronGeometry(0.92, 0))
@@ -300,7 +295,8 @@ export default function Scene3D() {
     scene.add(particles)
 
     /* ---------- Lighting ---------- */
-    scene.add(new THREE.AmbientLight(0x2a3350, 1.1))
+    const ambientLight = new THREE.AmbientLight(0x2a3350, 1.1)
+    scene.add(ambientLight)
 
     const keyLight = new THREE.DirectionalLight(0xffe3bb, 3.1)
     keyLight.position.set(3.4, 4.2, 3.6)
@@ -313,6 +309,22 @@ export default function Scene3D() {
     const underLight = new THREE.PointLight(0xc49a5e, 16, 12, 2)
     underLight.position.set(0.6, -3.2, -2)
     scene.add(underLight)
+
+    /* ---------- Theme awareness ---------- */
+    const applySceneTheme = (theme) => {
+      const light = theme === 'light'
+      ambientLight.intensity = light ? 1.6 : 1.1
+      keyLight.intensity = light ? 2.5 : 3.1
+      rimLight.intensity = light ? 26 : 42
+      edgeMat.color.set(light ? 0xb98f4e : 0xe7c99c)
+      edgeMat.opacity = light ? 0.6 : 0.5
+      particleMat.color.set(light ? 0x9a9384 : 0xdcd3c2)
+      particleMat.opacity = light ? 0.4 : 0.62
+    }
+
+    applySceneTheme(document.documentElement.dataset.theme || 'dark')
+    const onThemeChange = (event) => applySceneTheme(event.detail)
+    window.addEventListener('ph-theme', onThemeChange)
 
     /* ---------- Sizing ---------- */
     const resize = () => {
@@ -384,6 +396,7 @@ export default function Scene3D() {
       cancelAnimationFrame(frame)
       observer.disconnect()
       window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('ph-theme', onThemeChange)
       disposables.forEach((item) => item.dispose())
       renderer.dispose()
       if (renderer.domElement.parentNode === mount) {

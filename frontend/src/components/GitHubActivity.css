@@ -18,9 +18,9 @@
   padding: 1.9rem 1.8rem;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: linear-gradient(158deg, rgba(231, 201, 156, 0.09), rgba(255, 255, 255, 0.014) 58%);
+  background: linear-gradient(158deg, rgba(231, 201, 156, 0.09), var(--tint-weak) 58%);
   border: 1px solid rgba(231, 201, 156, 0.18);
-  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--tint-mid);
   color: var(--text);
   transition: transform 0.45s var(--ease), border-color 0.45s var(--ease),
     box-shadow 0.45s var(--ease);
@@ -108,7 +108,7 @@
   padding: 1.15rem 1.35rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.024);
+  background: var(--tint-weak);
   color: var(--text);
   transition: transform 0.4s var(--ease), background 0.4s var(--ease),
     border-color 0.4s var(--ease);
@@ -116,7 +116,7 @@
 
 .github-repo:hover {
   transform: translateX(5px);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--tint-mid);
   border-color: rgba(159, 185, 255, 0.26);
 }
 

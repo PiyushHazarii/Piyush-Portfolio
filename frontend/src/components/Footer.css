@@ -7,7 +7,7 @@
   z-index: 1;
   padding: 3.2rem 0 2.4rem;
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.014), transparent 70%);
+  background: linear-gradient(180deg, var(--tint-weak), transparent 70%);
 }
 
 .footer-inner {
@@ -77,7 +77,7 @@
   font-size: 0.85rem;
   color: var(--text-2);
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.024);
+  background: var(--tint-weak);
   cursor: pointer;
   transition: transform 0.3s var(--ease), color 0.3s var(--ease),
     border-color 0.3s var(--ease), background 0.3s var(--ease);

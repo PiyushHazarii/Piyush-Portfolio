@@ -35,8 +35,8 @@
 }
 
 .skill-card:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 40px 70px -40px #000, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-color: var(--line-strong);
+  box-shadow: 0 40px 70px -40px #000, inset 0 1px 0 var(--tint-strong);
 }
 
 .skill-head {
@@ -97,5 +97,5 @@
 
 .skill-tags .tag:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.26);
+  border-color: var(--line-strong);
 }

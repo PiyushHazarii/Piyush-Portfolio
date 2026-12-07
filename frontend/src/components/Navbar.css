@@ -12,7 +12,7 @@
 
 .navbar.scrolled {
   padding: 0.7rem 0;
-  background: rgba(6, 7, 12, 0.7);
+  background: var(--nav-bg);
   border-bottom-color: var(--line);
   backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
@@ -93,7 +93,7 @@
   padding: 0.32rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.032);
+  background: var(--tint-weak);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
@@ -116,7 +116,7 @@
 
 .nav-link:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--tint-mid);
 }
 
 .nav-link.active {
@@ -151,11 +151,11 @@
   padding: 0.6rem 0.45rem 0.6rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 1.15rem;
-  background: rgba(8, 10, 16, 0.62);
+  background: var(--panel);
   backdrop-filter: blur(22px) saturate(145%);
   -webkit-backdrop-filter: blur(22px) saturate(145%);
   box-shadow: 0 34px 70px -38px rgba(0, 0, 0, 0.95),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 var(--tint-mid);
 }
 
 .dock-progress-track {
@@ -166,7 +166,7 @@
   width: 2px;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--tint-strong);
 }
 
 .dock-progress {
@@ -213,7 +213,7 @@
 
 .dock-item:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--tint-weak);
 }
 
 .dock-item.active {
@@ -249,7 +249,7 @@
   height: 40px;
   border-radius: 12px;
   border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--tint-weak);
   color: var(--text);
   font-size: 0.9rem;
   cursor: pointer;
@@ -258,6 +258,30 @@
 .menu-toggle:hover {
   border-color: rgba(231, 201, 156, 0.5);
   color: var(--gold);
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--tint-weak);
+  color: var(--text-2);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease),
+    background 0.3s var(--ease), transform 0.5s var(--ease);
+}
+
+.theme-toggle:hover {
+  color: var(--gold);
+  border-color: rgba(231, 201, 156, 0.5);
+  background: rgba(231, 201, 156, 0.1);
+  transform: rotate(-14deg);
 }
 
 /* ---------- Mobile drawer ---------- */
@@ -275,7 +299,7 @@
   padding: 0.95rem 0.25rem;
   background: none;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  border-bottom: 1px solid var(--tint-mid);
   color: var(--text-2);
   font-family: var(--font-display);
   font-size: 1.15rem;
@@ -299,8 +323,8 @@
   width: 100%;
 }
 
-/* The pill hands over to the left dock only where the gutter can hold it */
-@media (min-width: 1400px) {
+/* The pill hands over to the dock wherever the dock is available */
+@media (min-width: 900px) {
   .navbar.scrolled .nav-links {
     opacity: 0;
     transform: translate(-18px, -6px) scale(0.94);
@@ -308,7 +332,53 @@
   }
 }
 
+/* Below 1400 the dock collapses to dots and unfurls its labels on hover/focus,
+   so it stays usable at every window width and at any browser zoom. */
 @media (max-width: 1399px) {
+  .side-dock {
+    left: 0.4rem;
+  }
+
+  .dock-rail {
+    padding: 0.55rem 0.4rem 0.55rem 0.9rem;
+  }
+
+  .dock-item {
+    gap: 0;
+    padding: 0.3rem;
+  }
+
+  .dock-label {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-width 0.5s var(--ease), margin-left 0.5s var(--ease),
+      opacity 0.3s var(--ease);
+  }
+
+  .side-dock:hover .dock-label,
+  .side-dock:focus-within .dock-label {
+    max-width: 120px;
+    margin-left: 0.5rem;
+    opacity: 1;
+  }
+
+  .side-dock:hover .dock-rail,
+  .side-dock:focus-within .dock-rail {
+    background: var(--bg-elev);
+    box-shadow: 0 34px 70px -40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@media (min-width: 1400px) {
+  .dock-label {
+    max-width: 140px;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
   .side-dock {
     display: none;
   }
@@ -324,7 +394,7 @@
   }
 
   .navbar.menu-open {
-    background: rgba(5, 6, 10, 0.97);
+    background: var(--nav-solid);
     border-bottom-color: var(--line);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
@@ -336,16 +406,11 @@
     display: flex;
   }
 
-  .nav-resume {
+  .navbar .nav-resume {
     display: none;
   }
 }
 
-@media (max-height: 640px) {
-  .side-dock {
-    display: none;
-  }
-}
 
 @media (max-width: 560px) {
   .nav-inner {

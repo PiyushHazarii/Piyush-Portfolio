@@ -18,5 +18,5 @@
 
 /* Alternating section rhythm with hairline separators */
 main > section + section {
-  border-top: 1px solid rgba(255, 255, 255, 0.045);
+  border-top: 1px solid var(--tint-weak);
 }
