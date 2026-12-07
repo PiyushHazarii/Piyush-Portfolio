@@ -71,37 +71,37 @@ function createFaceTexture({ Icon, color }) {
 
   const cx = 128
   const cy = 128
-  const radius = 108
+  const radius = 116
 
   // Soft ambient halo
   const halo = ctx.createRadialGradient(cx, cy, 24, cx, cy, 128)
-  halo.addColorStop(0, 'rgba(231, 201, 156, 0.16)')
-  halo.addColorStop(0.6, 'rgba(159, 185, 255, 0.06)')
+  halo.addColorStop(0, 'rgba(231, 201, 156, 0.22)')
+  halo.addColorStop(0.6, 'rgba(159, 185, 255, 0.08)')
   halo.addColorStop(1, 'rgba(0, 0, 0, 0)')
   ctx.fillStyle = halo
   ctx.fillRect(0, 0, FACET_PX, FACET_PX)
 
-  // Deep obsidian glass disc with subtle radial depth
+  // Solid deep obsidian disc for maximum icon contrast
   const discGrad = ctx.createRadialGradient(cx - 28, cy - 32, 10, cx, cy, radius)
-  discGrad.addColorStop(0, 'rgba(26, 33, 50, 0.94)')
-  discGrad.addColorStop(0.7, 'rgba(10, 13, 22, 0.95)')
-  discGrad.addColorStop(1, 'rgba(5, 7, 12, 0.98)')
+  discGrad.addColorStop(0, '#182033')
+  discGrad.addColorStop(0.68, '#0b0f1b')
+  discGrad.addColorStop(1, '#05070d')
 
   ctx.beginPath()
   ctx.arc(cx, cy, radius, 0, Math.PI * 2)
   ctx.fillStyle = discGrad
   ctx.fill()
 
-  // Outer champagne-gold hairline bezel
-  ctx.lineWidth = 2.5
-  ctx.strokeStyle = 'rgba(231, 201, 156, 0.45)'
+  // Outer champagne-gold bezel
+  ctx.lineWidth = 3
+  ctx.strokeStyle = 'rgba(231, 201, 156, 0.72)'
   ctx.stroke()
 
   // Inner accent ring
   ctx.beginPath()
   ctx.arc(cx, cy, radius - 9, 0, Math.PI * 2)
-  ctx.lineWidth = 1.6
-  ctx.globalAlpha = 0.52
+  ctx.lineWidth = 2
+  ctx.globalAlpha = 0.78
   ctx.strokeStyle = color
   ctx.stroke()
   ctx.globalAlpha = 1
@@ -109,13 +109,13 @@ function createFaceTexture({ Icon, color }) {
   // Subtle top-left glass reflection arc
   ctx.beginPath()
   ctx.arc(cx, cy, radius - 14, -Math.PI * 0.82, -Math.PI * 0.25)
-  ctx.lineWidth = 2
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)'
+  ctx.lineWidth = 2.2
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)'
   ctx.stroke()
 
   let markup
   try {
-    markup = renderToStaticMarkup(createElement(Icon, { color, size: 108 }))
+    markup = renderToStaticMarkup(createElement(Icon, { color, fill: color, size: 134 }))
   } catch {
     return texture
   }
@@ -123,7 +123,11 @@ function createFaceTexture({ Icon, color }) {
   const img = new Image()
   img.decoding = 'async'
   img.onload = () => {
-    ctx.drawImage(img, cx - 54, cy - 54, 108, 108)
+    ctx.save()
+    ctx.shadowColor = color
+    ctx.shadowBlur = 12
+    ctx.drawImage(img, cx - 67, cy - 67, 134, 134)
+    ctx.restore()
     texture.needsUpdate = true
   }
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`
@@ -392,7 +396,7 @@ export default function Scene3D() {
 
       const plate = new THREE.Sprite(plateMat)
       plate.position.copy(normal).multiplyScalar(MEDALLION_RADIUS)
-      plate.scale.setScalar(0.35)
+      plate.scale.setScalar(0.45)
       plate.renderOrder = 3
       core.add(plate)
       medallions.push(plate)
@@ -605,18 +609,16 @@ export default function Scene3D() {
       innerLattice.rotation.y = -t * 0.28 + drag.rotY * 0.5
       innerLattice.rotation.x = t * 0.16 + drag.rotX * 0.5
 
-      // Smooth depth attenuation on tech medallions so front icons pop cleanly
+      // Keep front-hemisphere medallions crisp and full-contrast; fade out behind the crystal
       for (let i = 0; i < medallions.length; i += 1) {
         const plate = medallions[i]
         plate.getWorldPosition(worldPos)
-        // worldPos.z spans roughly [-MEDALLION_RADIUS, +MEDALLION_RADIUS]
-        const depthNorm = THREE.MathUtils.clamp(
-          (worldPos.z + MEDALLION_RADIUS) / (MEDALLION_RADIUS * 2),
-          0,
-          1
-        )
-        plate.material.opacity = 0.2 + depthNorm * 0.75
-        plate.scale.setScalar(0.26 + depthNorm * 0.11)
+        const zRatio = worldPos.z / MEDALLION_RADIUS
+        const frontOpacity = THREE.MathUtils.smoothstep(zRatio, -0.35, 0.15)
+        plate.material.opacity = frontOpacity
+        plate.visible = frontOpacity > 0.02
+        const scaleFactor = THREE.MathUtils.clamp((zRatio + 1) * 0.5, 0, 1)
+        plate.scale.setScalar(0.36 + scaleFactor * 0.13)
       }
 
       // Gyroscopic orbital rings & beads
