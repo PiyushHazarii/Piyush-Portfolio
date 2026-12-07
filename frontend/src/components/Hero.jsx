@@ -135,7 +135,7 @@ function Hero() {
             <span className="metric-label">Years in production</span>
           </div>
           <div className="metric">
-            <span className="metric-value">8.1</span>
+            <span className="metric-value">8.3</span>
             <span className="metric-label">B.Tech GPA / 10</span>
           </div>
           <div className="metric">

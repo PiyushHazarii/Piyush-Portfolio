@@ -10,7 +10,7 @@ const educations = [
     institution: 'Gandhi Institute Of Excellent Technocrats (GIET)',
     location: 'Bhubaneswar',
     duration: '2022 – 2026',
-    score: 'GPA: 8.1 / 10',
+    score: 'GPA: 8.3 / 10',
     scoreType: 'gpa',
     board: 'University',
   },
