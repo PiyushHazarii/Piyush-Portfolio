@@ -13,7 +13,9 @@ function Footer() {
       <div className="container footer-inner">
         <div className="footer-top">
           <div className="footer-brand">
-            <span className="footer-monogram">PH</span>
+            <span className="footer-monogram">
+              <img src="/profile.png" alt="Piyush Hazari" />
+            </span>
             <div>
               <span className="footer-name">Piyush Hazari</span>
               <span className="footer-role">Java · Spring Boot · React</span>

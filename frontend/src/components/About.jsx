@@ -24,7 +24,9 @@ function About() {
           <div className="about-grid">
             <Tilt3D className="glass about-card" intensity={7}>
               <div className="about-identity">
-                <span className="about-avatar">PH</span>
+                <span className="about-avatar">
+                  <img src="/profile.png" alt="Piyush Hazari" />
+                </span>
                 <div>
                   <h3 className="about-name">Piyush Hazari</h3>
                   <p className="about-role">Java · Spring Boot · Microservices</p>

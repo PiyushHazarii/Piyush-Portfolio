@@ -60,7 +60,9 @@ function Navbar({ activeSection }) {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
         >
-          <span className="brand-mark">PH</span>
+          <span className="brand-mark">
+            <img src="/profile.png" alt="Piyush Hazari" />
+          </span>
           <span className="brand-text">
             <span className="brand-name">Piyush Hazari</span>
             <span className="brand-role">Backend Engineer</span>

@@ -33,16 +33,22 @@
 .footer-monogram {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  font-family: var(--font-display);
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #17130c;
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  padding: 2px;
+  border-radius: 50%;
   background: linear-gradient(160deg, #f6e3c4, var(--gold-deep));
   box-shadow: 0 12px 26px -16px rgba(231, 201, 156, 0.85);
+}
+
+.footer-monogram img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
 }
 
 .footer-name {

@@ -143,7 +143,9 @@ export default function SplashScreen() {
         <div className="splash-vignette" aria-hidden="true" />
 
         <div className="splash-content">
-          <span className="splash-monogram">PH</span>
+          <span className="splash-monogram">
+            <img src="/profile.png" alt="Piyush Hazari" />
+          </span>
 
           <h1 className="splash-title">Piyush Hazari</h1>
 
